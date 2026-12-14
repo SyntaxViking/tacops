@@ -1,4 +1,4 @@
-import { useRef, useState, type ChangeEvent } from "react";
+import { useMemo, useRef, useState, type ChangeEvent } from "react";
 import { rarityIconUrlForCap } from "../guild-war/guild-war-lineup-view-model";
 import {
   buildIntel,
@@ -12,7 +12,10 @@ import {
 import { saveJsonFile } from "../api/save-json-file";
 import { GuildWarMapGrid } from "./GuildWarMapGrid";
 import { GuildWarSiteDetail } from "./GuildWarSiteDetail";
-import type { GuildWarBattlefield, GuildWarData, GuildWarLineup, GuildWarSite } from "../api/types";
+import type { ViewMode } from "./ViewModeToggle";
+import { buildOffenseUnitCatalog } from "../guild-war/offense-teams-view-model";
+import type { SavedOffenseTeam } from "../guild-war/offense-teams";
+import type { GuildWarBattlefield, GuildWarData, GuildWarLineup, GuildWarSite, RawUnit } from "../api/types";
 
 type Side = "attack" | "defense";
 
@@ -33,6 +36,13 @@ const BUTTON_CLASS =
 
 interface GuildWarTabProps {
   guildWar: GuildWarData;
+  // For the offense teams shown when looking at an enemy site (attack side).
+  heroes: RawUnit[];
+  machinesOfWar: RawUnit[];
+  // The saved offense teams, or null while they haven't loaded.
+  offenseTeams: SavedOffenseTeam[] | null;
+  // The app-wide Table/Cards toggle, applied to the offense teams under a site.
+  viewMode: ViewMode;
 }
 
 // One lineup's row - its rarity cap icon (scaled down to dot size) on the left, then a character
@@ -112,7 +122,9 @@ function BattlefieldGrid({
   );
 }
 
-export function GuildWarTab({ guildWar }: GuildWarTabProps) {
+export function GuildWarTab({ guildWar, heroes, machinesOfWar, offenseTeams, viewMode }: GuildWarTabProps) {
+  const catalog = useMemo(() => buildOffenseUnitCatalog(heroes, machinesOfWar), [heroes, machinesOfWar]);
+  const exhaustedUnitIds = useMemo(() => new Set(guildWar.exhaustedUnitIds), [guildWar.exhaustedUnitIds]);
   const [side, setSide] = useState<Side>("attack");
   const [view, setView] = useState<View>("lineups");
   // A grid position rather than the site itself, so an open site follows data updates.
@@ -164,7 +176,12 @@ export function GuildWarTab({ guildWar }: GuildWarTabProps) {
             From imported maps - the game isn't showing this site right now, so these lineups may be out of date.
           </p>
         )}
-        <GuildWarSiteDetail key={positionKey(selected.row, selected.column)} site={selectedSite} onBack={() => setSelected(null)} />
+        <GuildWarSiteDetail
+          key={positionKey(selected.row, selected.column)}
+          site={selectedSite}
+          onBack={() => setSelected(null)}
+          offense={side === "attack" ? { teams: offenseTeams, catalog, exhaustedUnitIds, viewMode } : undefined}
+        />
       </div>
     );
   }

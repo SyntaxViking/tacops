@@ -174,7 +174,7 @@ function toBattlefield(warZones: unknown, lookup: SiteConfigLookup, memberNames:
 // nulls that would look like a revealed-but-empty board.
 export function extractGuildWar(hero: any): GuildWarData {
   const module = findGuildWarModule(hero);
-  if (!module) return { attack: null, defense: null };
+  if (!module) return { attack: null, defense: null, exhaustedUnitIds: [] };
 
   const lookup = buildSiteConfigLookup(module);
 
@@ -186,6 +186,7 @@ export function extractGuildWar(hero: any): GuildWarData {
     return {
       attack: null,
       defense: toBattlefield(module.team?.defendingFrontLine?.warZones, lookup, buildMemberNameMap(module.team)),
+      exhaustedUnitIds: [],
     };
   }
 
@@ -196,8 +197,14 @@ export function extractGuildWar(hero: any): GuildWarData {
   const myTeam = myTeamIndex === 1 ? module.team1 : myTeamIndex === 2 ? module.team2 : null;
   const theirTeam = myTeamIndex === 1 ? module.team2 : myTeamIndex === 2 ? module.team1 : null;
 
+  // Characters and machines of war share this one list (confirmed against a real capture: it holds
+  // both kinds of id).
+  const exhausted = module.personalState?.exhaustedUnits;
+  const exhaustedUnitIds = Array.isArray(exhausted) ? exhausted.filter((id: unknown): id is string => typeof id === "string") : [];
+
   return {
     attack: toBattlefield(theirTeam?.defendingFrontLine?.warZones, lookup, buildMemberNameMap(theirTeam)),
     defense: toBattlefield(myTeam?.defendingFrontLine?.warZones, lookup, buildMemberNameMap(myTeam)),
+    exhaustedUnitIds,
   };
 }

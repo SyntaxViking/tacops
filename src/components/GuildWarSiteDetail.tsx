@@ -1,11 +1,14 @@
 import { useState } from "react";
 import { GuildWarLineupRow } from "./GuildWarLineupRow";
+import { GuildWarOffenseTeams, type GuildWarOffenseTeamsData } from "./GuildWarOffenseTeams";
 import { GuildWarSiteBoardMap, type GuildWarLineupSelection } from "./GuildWarSiteBoardMap";
 import type { GuildWarSite } from "../api/types";
 
 interface GuildWarSiteDetailProps {
   site: GuildWarSite;
   onBack: () => void;
+  // Set on the attack side only: the player's offense teams to pick an attack from.
+  offense?: GuildWarOffenseTeamsData;
 }
 
 interface SelectedLineup {
@@ -13,7 +16,7 @@ interface SelectedLineup {
   lineupIndex: number;
 }
 
-export function GuildWarSiteDetail({ site, onBack }: GuildWarSiteDetailProps) {
+export function GuildWarSiteDetail({ site, onBack, offense }: GuildWarSiteDetailProps) {
   const [selected, setSelected] = useState<SelectedLineup | null>(null);
 
   const selectedLineup = selected ? site.players?.[selected.playerIndex].lineups[selected.lineupIndex] : undefined;
@@ -74,6 +77,8 @@ export function GuildWarSiteDetail({ site, onBack }: GuildWarSiteDetailProps) {
       ) : (
         <p className="text-sm text-neutral-500 dark:text-neutral-400">This site hasn't been revealed yet.</p>
       )}
+
+      {offense && <GuildWarOffenseTeams {...offense} />}
     </div>
   );
 }

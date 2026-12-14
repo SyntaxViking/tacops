@@ -191,6 +191,10 @@ export interface GuildWarData {
   attack: GuildWarBattlefield | null;
   // The battlefield the player's guild is defending (their own board, always fully revealed).
   defense: GuildWarBattlefield | null;
+  // Ids (characters and machines of war alike) the player has already attacked with in this war -
+  // the game won't let them be used again (personalState.exhaustedUnits). Empty when there's no
+  // active war or none have been used.
+  exhaustedUnitIds: string[];
 }
 
 export interface CrusadeData {

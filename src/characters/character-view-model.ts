@@ -7,7 +7,7 @@ import { characterPortraitUrl } from "./character-portraits";
 import { getCharacterProfile } from "./character-profile";
 import { damageProfileIconUrl } from "./damage-profile-icon";
 import { traitIconUrl } from "./trait-icon";
-import { factionIconUrl } from "../factions/faction-icon";
+import { characterFactionIconUrl } from "./character-labels";
 import type { RawUnit } from "../api/types";
 
 export interface CharacterRow {
@@ -60,7 +60,7 @@ export function getCharacterRow(hero: RawUnit): CharacterRow {
     power: hero.power,
     portraitUrl: characterPortraitUrl(hero.id),
     faction: profile.faction,
-    factionIconUrl: factionIconUrl(profile.faction),
+    factionIconUrl: characterFactionIconUrl(profile.faction),
     rarityIconUrl: rarityIconUrl(rarity),
     starIconUrls: starIconUrls(stars),
     rankIconUrl: rankIconUrl(rank),

@@ -8,6 +8,7 @@ import { getAllPlanetHistory, getPlanetHistory } from "./planet-history";
 import { runPollerTick } from "./poller";
 import { isClientVersionAcceptable, STALE_CLIENT_MESSAGE } from "./client-version";
 import { isInRolloverWindow, msUntilRolloverWindowEnds } from "../src/rollover-window";
+import { parseOffenseTeams } from "../src/guild-war/offense-teams";
 
 interface Env {
   DB: D1Database;
@@ -50,6 +51,12 @@ interface SetPreferenceRequestBody {
   userHash: string;
   secretHash: string;
   ids: string[];
+}
+
+interface SetOffenseTeamsRequestBody {
+  userHash: string;
+  secretHash: string;
+  teams: unknown;
 }
 
 // 426 Upgrade Required - semantically "the server refuses to proceed with the current client,
@@ -194,6 +201,13 @@ export default {
     if (url.pathname === "/api/preferences/anti-favorited-characters" && request.method === "POST") {
       const body = (await request.json()) as SetPreferenceRequestBody;
       const result = await setUserPreferenceColumn(env.DB, body.userHash, body.secretHash, "anti_favorited_characters", body.ids);
+      return result.ok ? new Response(null, { status: 204 }) : Response.json({ error: result.error }, { status: 403 });
+    }
+
+    // Replaces the whole list. Sanitized and capped at 20 server-side, whatever the client sent.
+    if (url.pathname === "/api/preferences/offense-teams" && request.method === "POST") {
+      const body = (await request.json()) as SetOffenseTeamsRequestBody;
+      const result = await setUserPreferenceColumn(env.DB, body.userHash, body.secretHash, "offense_teams", parseOffenseTeams(body.teams));
       return result.ok ? new Response(null, { status: 204 }) : Response.json({ error: result.error }, { status: 403 });
     }
 

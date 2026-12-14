@@ -15,6 +15,7 @@ import { GuildChatTab } from "./components/GuildChatTab";
 import { ArenaTab } from "./components/ArenaTab";
 import { OnslaughtTab } from "./components/OnslaughtTab";
 import { GuildWarTab } from "./components/GuildWarTab";
+import { OffenseTeamsTab, type OffenseTeamsStatus } from "./components/OffenseTeamsTab";
 import { BoardCoverageTab } from "./components/BoardCoverageTab";
 import { CrusadeTab } from "./components/CrusadeTab";
 import { MonitorTab } from "./components/MonitorTab";
@@ -36,7 +37,8 @@ import { saveJsonFile } from "./api/save-json-file";
 import { entryIsUnavailable } from "./board/board-view-model";
 import { activePlanetIds, fetchCrusadeData, fetchPlanetLeaderboard, resolveMyFactionId } from "./api/fetch-crusade-data";
 import { clearWebCredential, retrieveWebCredential, storeWebCredential } from "./api/store-web-credential";
-import { fetchUserPreferences, setAntiFavoritedCharacters, setFavoritedCharacters, setFavoritedPlanets } from "./api/user-preferences";
+import { fetchUserPreferences, setAntiFavoritedCharacters, setFavoritedCharacters, setFavoritedPlanets, setOffenseTeams } from "./api/user-preferences";
+import type { SavedOffenseTeam } from "./guild-war/offense-teams";
 import { getDevDataSource, setDevDataSource, type DevDataSource } from "./api/dev-data-source";
 import { fetchCrusadeCache } from "./api/fetch-crusade-cache";
 import { fetchLeaderboardCache } from "./api/fetch-leaderboard-cache";
@@ -64,6 +66,7 @@ const TABS = [
   { id: "arena", label: "Arena" },
   { id: "onslaught", label: "Onslaught" },
   { id: "guildwar", label: "Guild War" },
+  { id: "offenseteams", label: "Offense Teams" },
   { id: "characters", label: "Characters" },
   { id: "mows", label: "Machines of War" },
   { id: "coverage", label: "Board Coverage" },
@@ -179,6 +182,10 @@ export function App() {
   const [heroes, setHeroes] = useState<RawUnit[]>([]);
   const [favoritedCharacterIds, setFavoritedCharacterIds] = useState<Set<string>>(new Set());
   const [antiFavoritedCharacterIds, setAntiFavoritedCharacterIds] = useState<Set<string>>(new Set());
+  // Guild War offense teams, saved to the account (D1) alongside the favorites. "loading" until the
+  // preferences fetch lands, so the tab can't save a list that never loaded.
+  const [offenseTeams, setOffenseTeamsState] = useState<SavedOffenseTeam[]>([]);
+  const [offenseTeamsStatus, setOffenseTeamsStatus] = useState<OffenseTeamsStatus>("loading");
   const [favoritedPlanetIds, setFavoritedPlanetIds] = useState<Set<string>>(new Set());
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   // Units whose power couldn't be calculated on the last fetch (bundled data lacks them).
@@ -192,7 +199,7 @@ export function App() {
   const [sectorMap, setSectorMap] = useState<CrusadeSectorMap>({ planets: [], connections: [] });
   const [planetDefenses, setPlanetDefenses] = useState<Record<string, PlanetDefenseCounts>>({});
   const [onslaughtBoards, setOnslaughtBoards] = useState<OnslaughtBoards>({ Imperial: [], Chaos: [], Xenos: [] });
-  const [guildWar, setGuildWar] = useState<GuildWarData>({ attack: null, defense: null });
+  const [guildWar, setGuildWar] = useState<GuildWarData>({ attack: null, defense: null, exhaustedUnitIds: [] });
   const [rawPlayerData, setRawPlayerData] = useState<unknown>(null);
   const [crusadeData, setCrusadeData] = useState<CrusadeData | null>(null);
   // Mirrors crusadeData for the dedicated tracker loop below (see the tracker effect) - that loop
@@ -611,6 +618,7 @@ export function App() {
       setClientSecret(overrideCredentials.clientSecret);
     }
     setFetchState("loading");
+    setOffenseTeamsStatus("loading");
     setBoard([]);
     setCrusadeError(null);
     // A fresh GO (possibly a different account/crusade entirely) can't carry over a tracked planet
@@ -694,8 +702,13 @@ export function App() {
           setFavoritedCharacterIds(new Set(preferences.favoritedCharacters));
           setFavoritedPlanetIds(new Set(preferences.favoritedPlanets));
           setAntiFavoritedCharacterIds(new Set(preferences.antiFavoritedCharacters));
+          setOffenseTeamsState(preferences.offenseTeams);
+          setOffenseTeamsStatus("ready");
         })
-        .catch((error) => console.error("[App] go(): fetchUserPreferences failed", error));
+        .catch((error) => {
+          console.error("[App] go(): fetchUserPreferences failed", error);
+          setOffenseTeamsStatus("error");
+        });
     } catch (error) {
       console.error("[App] go(): caught error", error);
       setStatus(`Failed: ${error}`);
@@ -821,11 +834,13 @@ export function App() {
     setSectorMap({ planets: [], connections: [] });
     setPlanetDefenses({});
     setOnslaughtBoards({ Imperial: [], Chaos: [], Xenos: [] });
-    setGuildWar({ attack: null, defense: null });
+    setGuildWar({ attack: null, defense: null, exhaustedUnitIds: [] });
     setRawPlayerData(null);
     setFavoritedCharacterIds(new Set());
     setAntiFavoritedCharacterIds(new Set());
     setFavoritedPlanetIds(new Set());
+    setOffenseTeamsState([]);
+    setOffenseTeamsStatus("loading");
 
     setUserId("");
     setClientSecret("");
@@ -1182,6 +1197,34 @@ export function App() {
   // best-effort, matching trackUsage/storeWebCredential above (a sync failure shouldn't block the
   // UI from reflecting the click). Shows a brief auto-dismissing confirmation once the save
   // actually lands, rather than optimistically on the click itself.
+  // Retry for a failed initial load of the saved offense teams (the rest of the data loaded fine).
+  function retryLoadOffenseTeams() {
+    setOffenseTeamsStatus("loading");
+    fetchUserPreferences(userId)
+      .then((preferences) => {
+        setOffenseTeamsState(preferences.offenseTeams);
+        setOffenseTeamsStatus("ready");
+      })
+      .catch((error) => {
+        console.error("[App] retryLoadOffenseTeams(): fetchUserPreferences failed", error);
+        setOffenseTeamsStatus("error");
+      });
+  }
+
+  // Shows the new list straight away, saves it to the account, and puts the old list back (with a
+  // message) if the save fails - a team that silently never saved would be lost on the next load.
+  function saveOffenseTeams(next: SavedOffenseTeam[]) {
+    const previous = offenseTeams;
+    setOffenseTeamsState(next);
+    setOffenseTeams(userId, clientSecret, next)
+      .then(() => setToastMessage("Offense teams saved"))
+      .catch((error) => {
+        console.error("[App] saveOffenseTeams(): setOffenseTeams failed", error);
+        setOffenseTeamsState(previous);
+        setToastMessage("Couldn't save offense teams - nothing was changed");
+      });
+  }
+
   function toggleFavoriteCharacter(characterId: string) {
     const next = new Set(favoritedCharacterIds);
     const turningOn = !next.has(characterId);
@@ -1530,7 +1573,26 @@ export function App() {
             )}
             {activeTab === "guildwar" && (
               <ErrorBoundary fallbackLabel="Guild War">
-                <GuildWarTab guildWar={guildWar} />
+                <GuildWarTab
+                  guildWar={guildWar}
+                  heroes={heroes}
+                  machinesOfWar={machinesOfWar}
+                  offenseTeams={offenseTeamsStatus === "ready" ? offenseTeams : null}
+                  viewMode={viewMode}
+                />
+              </ErrorBoundary>
+            )}
+            {activeTab === "offenseteams" && (
+              <ErrorBoundary fallbackLabel="Offense Teams">
+                <OffenseTeamsTab
+                  heroes={heroes}
+                  machinesOfWar={machinesOfWar}
+                  teams={offenseTeams}
+                  status={offenseTeamsStatus}
+                  onTeamsChange={saveOffenseTeams}
+                  onRetryLoad={retryLoadOffenseTeams}
+                  viewMode={viewMode}
+                />
               </ErrorBoundary>
             )}
             {activeTab === "coverage" && (

@@ -100,8 +100,8 @@ function heroWithGuildWarPrep(teamWarZones: unknown[]) {
 
 describe("extractGuildWar", () => {
   it("returns both battlefields as null when no guild war module is present", () => {
-    expect(extractGuildWar({})).toEqual({ attack: null, defense: null });
-    expect(extractGuildWar({ liveEvents: { liveEvents: [] } })).toEqual({ attack: null, defense: null });
+    expect(extractGuildWar({})).toEqual({ attack: null, defense: null, exhaustedUnitIds: [] });
+    expect(extractGuildWar({ liveEvents: { liveEvents: [] } })).toEqual({ attack: null, defense: null, exhaustedUnitIds: [] });
   });
 
   it("maps team2 to defense and team1 to attack when the player is teamIndex 2", () => {
@@ -112,6 +112,19 @@ describe("extractGuildWar", () => {
 
     expect(result.attack?.[0].map((s) => s.zoneType)).toEqual(["Trenches1", "Trenches2", "Trenches3"]);
     expect(result.defense?.[0].map((s) => s.zoneType)).toEqual(["Trenches1", "Bunker2", "SupplyDepot"]);
+  });
+
+  it("reads the units already attacked with (characters and machines of war) from personalState.exhaustedUnits", () => {
+    const hero = heroWithGuildWar(2, [], [warZoneRow("Trenches1", null, null)]);
+    const module = hero.liveEvents.liveEvents[0].modules[0].module;
+    module.personalState = { teamIndex: 2, exhaustedUnits: ["tauCrisis", "tyranBiovore", 7, null, "bloodDante"] } as typeof module.personalState;
+
+    expect(extractGuildWar(hero).exhaustedUnitIds).toEqual(["tauCrisis", "tyranBiovore", "bloodDante"]);
+  });
+
+  it("reads no exhausted units when personalState doesn't list any", () => {
+    expect(extractGuildWar(heroWithGuildWar(2, [], [warZoneRow("Trenches1", null, null)])).exhaustedUnitIds).toEqual([]);
+    expect(extractGuildWar(heroWithGuildWarPrep([])).exhaustedUnitIds).toEqual([]);
   });
 
   it("maps team1 to defense and team2 to attack when the player is teamIndex 1", () => {

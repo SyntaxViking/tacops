@@ -17,3 +17,11 @@ export function rarityHaloFilter(rarity: Rarity): string {
   const rgb = RARITY_HALO_COLOR[rarity];
   return `drop-shadow(0 0 3px rgba(${rgb},1)) drop-shadow(0 0 6px rgba(${rgb},1)) drop-shadow(0 0 10px rgba(${rgb},0.9))`;
 }
+
+// A single box-shadow ring for round tiles, as a much cheaper alternative to rarityHaloFilter when
+// a screen shows well over a hundred of them (a filter makes every image its own compositing
+// layer). Same per-rarity colors; it follows the tile's circle rather than the portrait's alpha.
+export function rarityRingShadow(rarity: Rarity): string {
+  const rgb = RARITY_HALO_COLOR[rarity];
+  return `0 0 4px 2px rgba(${rgb},0.95), 0 0 9px 3px rgba(${rgb},0.55)`;
+}
