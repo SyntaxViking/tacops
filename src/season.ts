@@ -8,9 +8,9 @@
 // season and how/when to set a season's endsAt below - this file only has the schedule itself and
 // the pure logic that resolves it, kept short and dependency-free so it's trivial to read and test
 // on its own.
-export type Season = "1.41" | "1.43";
+export type Season = "1.41" | "1.43" | "1.45";
 
-export const SEASONS: readonly Season[] = ["1.41", "1.43"];
+export const SEASONS: readonly Season[] = ["1.41", "1.43", "1.45"];
 
 export interface SeasonScheduleEntry {
   season: Season;
@@ -33,7 +33,11 @@ export const SEASON_SCHEDULE: readonly SeasonScheduleEntry[] = [
   // the same instant - no observed cooldown/delay in the live data itself, so this schedule tracks
   // it directly rather than padding it.
   { season: "1.41", endsAt: new Date("2026-10-18T00:00:00Z").getTime() },
-  { season: "1.43", endsAt: null },
+  // Season 1.43 ends 2026-12-27T00:00:00Z: season 1.45 starts exactly ten weeks (70 days) after 1.43
+  // started (2026-10-18T00:00:00Z).
+  { season: "1.43", endsAt: new Date("2026-12-27T00:00:00Z").getTime() },
+  // Season 1.45 (crusades_season_03): planet/sector data is bundled; it takes over at 1.43's endsAt.
+  { season: "1.45", endsAt: null },
 ];
 
 // Pure resolution logic, independently testable against any schedule/timestamp - not just

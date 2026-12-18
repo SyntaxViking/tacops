@@ -1,0 +1,848 @@
+[
+  {
+    "planetId": "planet_002",
+    "name": "Srinnan Prime",
+    "zone": 0,
+    "type": "Hive"
+  },
+  {
+    "planetId": "planet_003",
+    "name": "Bornaux III",
+    "zone": 0,
+    "type": "Civilized"
+  },
+  {
+    "planetId": "planet_004",
+    "name": "Carnage Bastion",
+    "zone": 0,
+    "type": "Fortress"
+  },
+  {
+    "planetId": "planet_005",
+    "name": "Carnage VII",
+    "zone": 0,
+    "type": "Dead"
+  },
+  {
+    "planetId": "planet_006",
+    "name": "Reydhor IX",
+    "zone": 0,
+    "type": "Civilized"
+  },
+  {
+    "planetId": "planet_007",
+    "name": "Bornaux I",
+    "zone": 0,
+    "type": "Hive"
+  },
+  {
+    "planetId": "planet_008",
+    "name": "Narthacine Major",
+    "zone": 0,
+    "type": "Civilized"
+  },
+  {
+    "planetId": "planet_009",
+    "name": "Zhen-Que",
+    "zone": 0,
+    "type": "Civilized"
+  },
+  {
+    "planetId": "planet_010",
+    "name": "Reydhor III",
+    "zone": 0,
+    "type": "Mining"
+  },
+  {
+    "planetId": "planet_011",
+    "name": "Narthacine Minor",
+    "zone": 0,
+    "type": "Agri"
+  },
+  {
+    "planetId": "planet_012",
+    "name": "Luxamara Beta",
+    "zone": 0,
+    "type": "Agri"
+  },
+  {
+    "planetId": "planet_014",
+    "name": "Carnage III",
+    "zone": 0,
+    "type": "Dead"
+  },
+  {
+    "planetId": "planet_015",
+    "name": "Zythar-Null",
+    "zone": 3,
+    "type": "Civilized"
+  },
+  {
+    "planetId": "planet_016",
+    "name": "Razakh-Dust Beta",
+    "zone": 0,
+    "type": "Mining"
+  },
+  {
+    "planetId": "planet_017",
+    "name": "Luxamara Alpha",
+    "zone": 0,
+    "type": "Civilized"
+  },
+  {
+    "planetId": "planet_018",
+    "name": "Srinnan Inferior",
+    "zone": 0,
+    "type": "Mining"
+  },
+  {
+    "planetId": "planet_019",
+    "name": "Razakh-Dust Alpha",
+    "zone": 0,
+    "type": "Civilized"
+  },
+  {
+    "planetId": "planet_020",
+    "name": "Scaldhost",
+    "zone": 1,
+    "type": "Civilized"
+  },
+  {
+    "planetId": "planet_021",
+    "name": "Hallowed Furnace X",
+    "zone": 4,
+    "type": "Civilized"
+  },
+  {
+    "planetId": "planet_022",
+    "name": "Karthanem Alpha",
+    "zone": 1,
+    "type": "Hive"
+  },
+  {
+    "planetId": "planet_025",
+    "name": "Rutosk",
+    "zone": 1,
+    "type": "Agri"
+  },
+  {
+    "planetId": "planet_026",
+    "name": "Orison Delta",
+    "zone": 1,
+    "type": "Civilized"
+  },
+  {
+    "planetId": "planet_027",
+    "name": "Ebonwold",
+    "zone": 1,
+    "type": "Agri"
+  },
+  {
+    "planetId": "planet_028",
+    "name": "Sunde",
+    "zone": 1,
+    "type": "Civilized"
+  },
+  {
+    "planetId": "planet_029",
+    "name": "Gruundh",
+    "zone": 1,
+    "type": "Mining"
+  },
+  {
+    "planetId": "planet_030",
+    "name": "Skafthea",
+    "zone": 1,
+    "type": "Civilized"
+  },
+  {
+    "planetId": "planet_031",
+    "name": "Shadowdross",
+    "zone": 1,
+    "type": "Civilized"
+  },
+  {
+    "planetId": "planet_032",
+    "name": "Karthanem Ultima",
+    "zone": 1,
+    "type": "Fortress"
+  },
+  {
+    "planetId": "planet_033",
+    "name": "Lysissa IX",
+    "zone": 4,
+    "type": "Hive"
+  },
+  {
+    "planetId": "planet_034",
+    "name": "Malva Sin",
+    "zone": 1,
+    "type": "Mining"
+  },
+  {
+    "planetId": "planet_035",
+    "name": "Scaldvein Beta",
+    "zone": 1,
+    "type": "Agri"
+  },
+  {
+    "planetId": "planet_036",
+    "name": "Scaldvein Alpha",
+    "zone": 1,
+    "type": "Mining"
+  },
+  {
+    "planetId": "planet_037",
+    "name": "Ratacordium",
+    "zone": 1,
+    "type": "Fortress"
+  },
+  {
+    "planetId": "planet_044",
+    "name": "Malus Magnum",
+    "zone": 4,
+    "type": "Feral"
+  },
+  {
+    "planetId": "planet_045",
+    "name": "Kastigar Primus",
+    "zone": 1,
+    "type": "Hive"
+  },
+  {
+    "planetId": "planet_046",
+    "name": "Merrt",
+    "zone": 4,
+    "type": "Dead"
+  },
+  {
+    "planetId": "planet_048",
+    "name": "Tenochar V",
+    "zone": 4,
+    "type": "Fortress"
+  },
+  {
+    "planetId": "planet_050",
+    "name": "Tenochar III",
+    "zone": 4,
+    "type": "Hive"
+  },
+  {
+    "planetId": "planet_052",
+    "name": "Ashenwoe",
+    "zone": 1,
+    "type": "Dead"
+  },
+  {
+    "planetId": "planet_054",
+    "name": "Hallowed Furnace VIII",
+    "zone": 4,
+    "type": "Fortress"
+  },
+  {
+    "planetId": "planet_055",
+    "name": "Ossuarion Primus",
+    "zone": 4,
+    "type": "Hive"
+  },
+  {
+    "planetId": "planet_058",
+    "name": "Ossuarion Secundus",
+    "zone": 4,
+    "type": "Fortress"
+  },
+  {
+    "planetId": "planet_063",
+    "name": "Vulturiah",
+    "zone": 4,
+    "type": "Feral"
+  },
+  {
+    "planetId": "planet_075",
+    "name": "Wyrmholt",
+    "zone": 4,
+    "type": "Dead"
+  },
+  {
+    "planetId": "planet_086",
+    "name": "Vorrhast Bastion",
+    "zone": 3,
+    "type": "Fortress"
+  },
+  {
+    "planetId": "planet_091",
+    "name": "Vorrhast Prime",
+    "zone": 3,
+    "type": "Civilized"
+  },
+  {
+    "planetId": "planet_093",
+    "name": "Sfericus XI",
+    "zone": 4,
+    "type": "Feral"
+  },
+  {
+    "planetId": "planet_096",
+    "name": "Nebelkrath",
+    "zone": 3,
+    "type": "Mining"
+  },
+  {
+    "planetId": "planet_103",
+    "name": "Tithe I",
+    "zone": 3,
+    "type": "Civilized"
+  },
+  {
+    "planetId": "planet_104",
+    "name": "Thornecrest",
+    "zone": 3,
+    "type": "Civilized"
+  },
+  {
+    "planetId": "planet_105",
+    "name": "Eisenbrandr",
+    "zone": 3,
+    "type": "Mining"
+  },
+  {
+    "planetId": "planet_106",
+    "name": "Tithe II",
+    "zone": 3,
+    "type": "Hive"
+  },
+  {
+    "planetId": "planet_108",
+    "name": "Martyr's Thole",
+    "zone": 3,
+    "type": "Fortress"
+  },
+  {
+    "planetId": "planet_110",
+    "name": "Skarnvadd",
+    "zone": 3,
+    "type": "Civilized"
+  },
+  {
+    "planetId": "planet_114",
+    "name": "Kaqor V",
+    "zone": 3,
+    "type": "Agri"
+  },
+  {
+    "planetId": "planet_115",
+    "name": "Drevantic I",
+    "zone": 3,
+    "type": "Civilized"
+  },
+  {
+    "planetId": "planet_116",
+    "name": "Immerkraht",
+    "zone": 3,
+    "type": "Feral"
+  },
+  {
+    "planetId": "planet_117",
+    "name": "Drevantic III",
+    "zone": 3,
+    "type": "Civilized"
+  },
+  {
+    "planetId": "planet_119",
+    "name": "Thornepath",
+    "zone": 3,
+    "type": "Agri"
+  },
+  {
+    "planetId": "planet_120",
+    "name": "Kaqor Xi X",
+    "zone": 3,
+    "type": "Civilized"
+  },
+  {
+    "planetId": "planet_121",
+    "name": "Oisaros",
+    "zone": 2,
+    "type": "Civilized"
+  },
+  {
+    "planetId": "planet_122",
+    "name": "Primmsvalt",
+    "zone": 2,
+    "type": "Agri"
+  },
+  {
+    "planetId": "planet_123",
+    "name": "Hart",
+    "zone": 2,
+    "type": "Mining"
+  },
+  {
+    "planetId": "planet_124",
+    "name": "Suspire Alpha",
+    "zone": 2,
+    "type": "Fortress"
+  },
+  {
+    "planetId": "planet_125",
+    "name": "Suspire Beta",
+    "zone": 2,
+    "type": "Civilized"
+  },
+  {
+    "planetId": "planet_126",
+    "name": "Bastion Lyr",
+    "zone": 2,
+    "type": "Civilized"
+  },
+  {
+    "planetId": "planet_127",
+    "name": "Morveillia IV",
+    "zone": 2,
+    "type": "Mining"
+  },
+  {
+    "planetId": "planet_128",
+    "name": "Tros",
+    "zone": 2,
+    "type": "Civilized"
+  },
+  {
+    "planetId": "planet_129",
+    "name": "Dehruk",
+    "zone": 2,
+    "type": "Civilized"
+  },
+  {
+    "planetId": "planet_130",
+    "name": "Omidorn",
+    "zone": 2,
+    "type": "Agri"
+  },
+  {
+    "planetId": "planet_131",
+    "name": "Giudicatus Alpha",
+    "zone": 2,
+    "type": "Fortress"
+  },
+  {
+    "planetId": "planet_132",
+    "name": "Giudicatus Beta",
+    "zone": 2,
+    "type": "Civilized"
+  },
+  {
+    "planetId": "planet_133",
+    "name": "Kerpohrak",
+    "zone": 2,
+    "type": "Feral"
+  },
+  {
+    "planetId": "planet_134",
+    "name": "Zrocpev",
+    "zone": 2,
+    "type": "Agri"
+  },
+  {
+    "planetId": "planet_135",
+    "name": "Xar-Velloch",
+    "zone": 2,
+    "type": "Mining"
+  },
+  {
+    "planetId": "planet_136",
+    "name": "Vannotra Prime",
+    "zone": 2,
+    "type": "Hive"
+  },
+  {
+    "planetId": "planet_137",
+    "name": "Ossuarion Tertius",
+    "zone": 4,
+    "type": "Agri"
+  },
+  {
+    "planetId": "planet_138",
+    "name": "Sfericus IX",
+    "zone": 4,
+    "type": "Mining"
+  },
+  {
+    "planetId": "planet_139",
+    "name": "Hilirim",
+    "zone": 4,
+    "type": "Agri"
+  },
+  {
+    "planetId": "planet_140",
+    "name": "Prexior Alpha",
+    "zone": 5,
+    "type": "Civilized"
+  },
+  {
+    "planetId": "planet_141",
+    "name": "Prexior Beta",
+    "zone": 5,
+    "type": "Hive"
+  },
+  {
+    "planetId": "planet_142",
+    "name": "Krivitus",
+    "zone": 5,
+    "type": "Mining"
+  },
+  {
+    "planetId": "planet_143",
+    "name": "Mogartis",
+    "zone": 5,
+    "type": "Civilized"
+  },
+  {
+    "planetId": "planet_144",
+    "name": "Rocia Morens II",
+    "zone": 5,
+    "type": "Agri"
+  },
+  {
+    "planetId": "planet_145",
+    "name": "Rocia Morens III",
+    "zone": 5,
+    "type": "Mining"
+  },
+  {
+    "planetId": "planet_146",
+    "name": "Rocia Morens V",
+    "zone": 5,
+    "type": "Civilized"
+  },
+  {
+    "planetId": "planet_147",
+    "name": "Somnah",
+    "zone": 5,
+    "type": "Civilized"
+  },
+  {
+    "planetId": "planet_148",
+    "name": "Coration",
+    "zone": 5,
+    "type": "Civilized"
+  },
+  {
+    "planetId": "planet_149",
+    "name": "Nercos Minor",
+    "zone": 5,
+    "type": "Dead"
+  },
+  {
+    "planetId": "planet_150",
+    "name": "Orcaal",
+    "zone": 5,
+    "type": "Fortress"
+  },
+  {
+    "planetId": "planet_151",
+    "name": "Lathermi Primus",
+    "zone": 5,
+    "type": "Agri"
+  },
+  {
+    "planetId": "planet_152",
+    "name": "Sondaphia",
+    "zone": 5,
+    "type": "Civilized"
+  },
+  {
+    "planetId": "planet_153",
+    "name": "Disuni",
+    "zone": 5,
+    "type": "Fortress"
+  },
+  {
+    "planetId": "planet_154",
+    "name": "Amenthys Prime",
+    "zone": 5,
+    "type": "Hive"
+  },
+  {
+    "planetId": "planet_155",
+    "name": "Amenthys Minor",
+    "zone": 5,
+    "type": "Civilized"
+  },
+  {
+    "planetId": "sun_01",
+    "name": "Skarnvadd",
+    "zone": 3,
+    "type": "Sun"
+  },
+  {
+    "planetId": "sun_02",
+    "name": "Nebelkrath",
+    "zone": 3,
+    "type": "Sun"
+  },
+  {
+    "planetId": "sun_03",
+    "name": "Bornaux",
+    "zone": 0,
+    "type": "Sun"
+  },
+  {
+    "planetId": "sun_04",
+    "name": "Reydhor",
+    "zone": 0,
+    "type": "Sun"
+  },
+  {
+    "planetId": "sun_05",
+    "name": "Carnage's Wake",
+    "zone": 0,
+    "type": "Sun"
+  },
+  {
+    "planetId": "sun_06",
+    "name": "Srinnan",
+    "zone": 0,
+    "type": "Sun"
+  },
+  {
+    "planetId": "sun_07",
+    "name": "Narthacine",
+    "zone": 0,
+    "type": "Sun"
+  },
+  {
+    "planetId": "sun_08",
+    "name": "Zhen-Que",
+    "zone": 0,
+    "type": "Sun"
+  },
+  {
+    "planetId": "sun_09",
+    "name": "Luxamara",
+    "zone": 0,
+    "type": "Sun"
+  },
+  {
+    "planetId": "sun_10",
+    "name": "Ribeem Cluster",
+    "zone": 1,
+    "type": "Sun"
+  },
+  {
+    "planetId": "sun_11",
+    "name": "Karthanem",
+    "zone": 1,
+    "type": "Sun"
+  },
+  {
+    "planetId": "sun_12",
+    "name": "Scaldvein",
+    "zone": 1,
+    "type": "Sun"
+  },
+  {
+    "planetId": "sun_13",
+    "name": "Ratacordium",
+    "zone": 1,
+    "type": "Sun"
+  },
+  {
+    "planetId": "sun_14",
+    "name": "Lysissa",
+    "zone": 4,
+    "type": "Sun"
+  },
+  {
+    "planetId": "sun_15",
+    "name": "Malus Merrt",
+    "zone": 4,
+    "type": "Sun"
+  },
+  {
+    "planetId": "sun_16",
+    "name": "Vannotra",
+    "zone": 2,
+    "type": "Sun"
+  },
+  {
+    "planetId": "sun_17",
+    "name": "Bleak Reliquary",
+    "zone": 2,
+    "type": "Sun"
+  },
+  {
+    "planetId": "sun_18",
+    "name": "Tenochar",
+    "zone": 4,
+    "type": "Sun"
+  },
+  {
+    "planetId": "sun_19",
+    "name": "Morveillia",
+    "zone": 2,
+    "type": "Sun"
+  },
+  {
+    "planetId": "sun_20",
+    "name": "Khar-Tesk",
+    "zone": 2,
+    "type": "Sun"
+  },
+  {
+    "planetId": "sun_21",
+    "name": "Dolorous Hold",
+    "zone": 2,
+    "type": "Sun"
+  },
+  {
+    "planetId": "sun_22",
+    "name": "Suspire Ruinate",
+    "zone": 2,
+    "type": "Sun"
+  },
+  {
+    "planetId": "sun_23",
+    "name": "Lakhthana Max",
+    "zone": 4,
+    "type": "Sun"
+  },
+  {
+    "planetId": "sun_24",
+    "name": "Vorrhast",
+    "zone": 3,
+    "type": "Sun"
+  },
+  {
+    "planetId": "sun_25",
+    "name": "Tithe Star",
+    "zone": 3,
+    "type": "Sun"
+  },
+  {
+    "planetId": "sun_26",
+    "name": "Desolation-Thorne",
+    "zone": 3,
+    "type": "Sun"
+  },
+  {
+    "planetId": "sun_27",
+    "name": "Orison Rutosk",
+    "zone": 1,
+    "type": "Sun"
+  },
+  {
+    "planetId": "sun_28",
+    "name": "Talwarnum",
+    "zone": 1,
+    "type": "Sun"
+  },
+  {
+    "planetId": "sun_29",
+    "name": "Umbral Woe",
+    "zone": 1,
+    "type": "Sun"
+  },
+  {
+    "planetId": "sun_30",
+    "name": "Ossuarion",
+    "zone": 4,
+    "type": "Sun"
+  },
+  {
+    "planetId": "sun_31",
+    "name": "Kastigar",
+    "zone": 1,
+    "type": "Sun"
+  },
+  {
+    "planetId": "sun_32",
+    "name": "Hallowed Furnace",
+    "zone": 4,
+    "type": "Sun"
+  },
+  {
+    "planetId": "sun_33",
+    "name": "Tribulata",
+    "zone": 2,
+    "type": "Sun"
+  },
+  {
+    "planetId": "sun_34",
+    "name": "Vulturiah",
+    "zone": 4,
+    "type": "Sun"
+  },
+  {
+    "planetId": "sun_35",
+    "name": "Zythar-Null",
+    "zone": 3,
+    "type": "Sun"
+  },
+  {
+    "planetId": "sun_36",
+    "name": "Kaqor Xi",
+    "zone": 3,
+    "type": "Sun"
+  },
+  {
+    "planetId": "sun_37",
+    "name": "Drevantic I",
+    "zone": 3,
+    "type": "Sun"
+  },
+  {
+    "planetId": "sun_38",
+    "name": "Razakh-Dust",
+    "zone": 0,
+    "type": "Sun"
+  },
+  {
+    "planetId": "sun_39",
+    "name": "Prexior Krivitus",
+    "zone": 5,
+    "type": "Sun"
+  },
+  {
+    "planetId": "sun_40",
+    "name": "Mogartis",
+    "zone": 5,
+    "type": "Sun"
+  },
+  {
+    "planetId": "sun_41",
+    "name": "Rocia Morens",
+    "zone": 5,
+    "type": "Sun"
+  },
+  {
+    "planetId": "sun_42",
+    "name": "Somnah Latus",
+    "zone": 5,
+    "type": "Sun"
+  },
+  {
+    "planetId": "sun_43",
+    "name": "Markis Lane",
+    "zone": 5,
+    "type": "Sun"
+  },
+  {
+    "planetId": "sun_44",
+    "name": "Orcaal",
+    "zone": 5,
+    "type": "Sun"
+  },
+  {
+    "planetId": "sun_45",
+    "name": "Sondaphia",
+    "zone": 5,
+    "type": "Sun"
+  },
+  {
+    "planetId": "sun_46",
+    "name": "Amenthys",
+    "zone": 5,
+    "type": "Sun"
+  }
+]
