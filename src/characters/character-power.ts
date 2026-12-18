@@ -44,6 +44,53 @@ export function calculateBundledCharacterPowers(response: unknown): CharacterPow
   return stripMachines(calculateBundledUnitPowers(response));
 }
 
+export interface CharacterStatTotals {
+  health: number;
+  damage: number;
+  armor: number;
+  critChance: number;
+  critDamage: number;
+  blockChance: number;
+  blockDamage: number;
+}
+
+/**
+ * A character's final in-game stats (rank upgrades, star/rarity multiplier, current-rank upgrades,
+ * and equipped items) - the same stat step calculateBundledUnitPowers runs before folding them into
+ * power, exposed for display. `progress` is the unit's own entry (progressionIndex/rank/upgrades/
+ * items) and `playerItems` is the item-instance table its `items` reference into. Throws under the
+ * same conditions as the power calculation (unit or item missing from the bundled data).
+ */
+export function calculateBundledCharacterStats(
+  unitId: string,
+  progress: unknown,
+  playerItems: unknown,
+): CharacterStatTotals {
+  const unitsConfig = units as unknown as JsonObject;
+  const unit = requireObject(objectAt(unitsConfig, "lineup")[unitId], `GameConfig.units.lineup.${unitId}`);
+  const unitProgress = requireObject(progress, `units.${unitId}`);
+  const progressionIndex = integerOrDefault(unitProgress.progressionIndex, 0, `units.${unitId}.progressionIndex`);
+  const progressionStep = getProgressionStep(unitsConfig, unitId, progressionIndex, false);
+  const { stats } = calculateStats(
+    unitId,
+    unit,
+    unitProgress,
+    progressionStep,
+    requireObject(playerItems, "items"),
+    items as unknown as JsonObject,
+    upgrades as unknown as JsonObject,
+  );
+  return {
+    health: stats.health,
+    damage: stats.damage,
+    armor: stats.fixedArmor,
+    critChance: stats.critChance,
+    critDamage: stats.critDamage,
+    blockChance: stats.blockChance,
+    blockDamage: stats.blockDamage,
+  };
+}
+
 interface Stats {
   health: number;
   damage: number;

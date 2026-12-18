@@ -1,10 +1,11 @@
 import { ArenaUnitSlot } from "./ArenaUnitSlot";
 import { ArenaBoardMap } from "./ArenaBoardMap";
+import { unitMeetsStatFilter, type PvpStatFilter } from "../pvp/pvp-stat-filter";
 import type { PvpOpponentCard } from "../pvp/pvp-view-model";
 
 // Same card-shell convention as OpsCardFrame.tsx (rounded border + light/dark background pair),
 // just without that component's Operations-specific corner/footer slots.
-export function ArenaOpponentCard({ card }: { card: PvpOpponentCard }) {
+export function ArenaOpponentCard({ card, filter }: { card: PvpOpponentCard; filter: PvpStatFilter }) {
   return (
     <div className="flex flex-col gap-2 rounded-lg border border-black/10 bg-white p-3 text-left shadow-sm dark:border-white/15 dark:bg-neutral-900/40">
       <div className="flex items-center gap-2">
@@ -26,7 +27,11 @@ export function ArenaOpponentCard({ card }: { card: PvpOpponentCard }) {
 
       <div className="flex flex-wrap justify-center gap-2">
         {card.units.map((unit) => (
-          <ArenaUnitSlot key={unit.kind === "character" ? unit.characterId : unit.mowId} unit={unit} />
+          <ArenaUnitSlot
+            key={unit.kind === "character" ? unit.characterId : unit.mowId}
+            unit={unit}
+            dimmed={!unitMeetsStatFilter(unit, filter)}
+          />
         ))}
       </div>
 

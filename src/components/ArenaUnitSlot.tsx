@@ -1,3 +1,5 @@
+import { useState } from "react";
+import { ArenaCharacterModal } from "./ArenaCharacterModal";
 import { ArenaEquipmentSlot } from "./ArenaEquipmentSlot";
 import { rarityHaloFilter } from "../rarity/rarity-halo";
 import { isMythicWingsIconUrl } from "../rarity/rarity-stars-icon";
@@ -8,9 +10,18 @@ import type { PvpUnitSlot } from "../pvp/pvp-view-model";
 // negative margin to overlap its bottom edge) - but now with an explicit `relative z-10` so they
 // reliably paint in front of the portrait/halo's own stacking context (isolation: isolate below),
 // rather than relying on implicit DOM-order painting across that boundary.
-export function ArenaUnitSlot({ unit }: { unit: PvpUnitSlot }) {
-  return (
-    <div className="flex w-[83px] flex-col items-center gap-1">
+// `dimmed` grays the slot out (the Arena tab's min health / max armor filter) - applied to the slot
+// itself, not the modal, which stays fully readable if you open a grayed-out unit anyway.
+export function ArenaUnitSlot({ unit, dimmed = false }: { unit: PvpUnitSlot; dimmed?: boolean }) {
+  const [open, setOpen] = useState(false);
+  // Only characters with a computed stat breakdown open a modal (Machines of War have no
+  // health/damage/equipment to show).
+  const details = unit.kind === "character" ? unit.details : null;
+
+  const slot = (
+    <div
+      className={`flex w-[83px] flex-col items-center gap-1 transition ${dimmed ? "opacity-35 grayscale" : ""}`}
+    >
       {unit.starIconUrls.length > 0 && (
         <div className="flex gap-px">
           {unit.starIconUrls.map((url, i) => (
@@ -48,5 +59,23 @@ export function ArenaUnitSlot({ unit }: { unit: PvpUnitSlot }) {
         </div>
       )}
     </div>
+  );
+
+  if (unit.kind !== "character" || !details) return slot;
+
+  // The modal is a sibling of the button, not a child: a click inside it would otherwise bubble
+  // (React events follow the component tree) up into the button and reopen it right after close.
+  return (
+    <>
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        aria-label={`${unit.name} details`}
+        className="cursor-pointer rounded-lg hover:bg-black/5 focus-visible:outline-2 dark:hover:bg-white/10"
+      >
+        {slot}
+      </button>
+      {open && <ArenaCharacterModal unit={{ ...unit, details }} onClose={() => setOpen(false)} />}
+    </>
   );
 }

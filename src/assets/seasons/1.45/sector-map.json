@@ -1,0 +1,1881 @@
+{
+ "planets": [
+  {
+   "planetId": "planet_105",
+   "zone": 3,
+   "type": "Mining",
+   "positionX": 982,
+   "positionY": 92
+  },
+  {
+   "planetId": "planet_110",
+   "zone": 3,
+   "type": "Civilized",
+   "positionX": 1230,
+   "positionY": 49
+  },
+  {
+   "planetId": "notplayable_001",
+   "zone": 3,
+   "type": "NotPlayable",
+   "positionX": 1081,
+   "positionY": -94
+  },
+  {
+   "planetId": "planet_096",
+   "zone": 3,
+   "type": "Mining",
+   "positionX": 119,
+   "positionY": 442
+  },
+  {
+   "planetId": "planet_116",
+   "zone": 3,
+   "type": "Feral",
+   "positionX": 204,
+   "positionY": 219
+  },
+  {
+   "planetId": "notplayable_002",
+   "zone": 3,
+   "type": "NotPlayable",
+   "positionX": 276,
+   "positionY": 459
+  },
+  {
+   "planetId": "notplayable_003",
+   "zone": 3,
+   "type": "NotPlayable",
+   "positionX": 287,
+   "positionY": 191
+  },
+  {
+   "planetId": "notplayable_004",
+   "zone": 3,
+   "type": "NotPlayable",
+   "positionX": 123,
+   "positionY": 278
+  },
+  {
+   "planetId": "planet_003",
+   "zone": 0,
+   "type": "Civilized",
+   "positionX": -2803,
+   "positionY": 299
+  },
+  {
+   "planetId": "planet_007",
+   "zone": 0,
+   "type": "Hive",
+   "positionX": -3009,
+   "positionY": 434
+  },
+  {
+   "planetId": "notplayable_005",
+   "zone": 0,
+   "type": "NotPlayable",
+   "positionX": -2853,
+   "positionY": 355
+  },
+  {
+   "planetId": "notplayable_006",
+   "zone": 0,
+   "type": "NotPlayable",
+   "positionX": -3118,
+   "positionY": 190
+  },
+  {
+   "planetId": "planet_006",
+   "zone": 0,
+   "type": "Civilized",
+   "positionX": -3911,
+   "positionY": -162
+  },
+  {
+   "planetId": "planet_010",
+   "zone": 0,
+   "type": "Mining",
+   "positionX": -3725,
+   "positionY": -134
+  },
+  {
+   "planetId": "notplayable_007",
+   "zone": 0,
+   "type": "NotPlayable",
+   "positionX": -3846,
+   "positionY": -275
+  },
+  {
+   "planetId": "notplayable_008",
+   "zone": 0,
+   "type": "NotPlayable",
+   "positionX": -3851,
+   "positionY": -184
+  },
+  {
+   "planetId": "planet_004",
+   "zone": 0,
+   "type": "Fortress",
+   "positionX": -3122,
+   "positionY": -491
+  },
+  {
+   "planetId": "planet_005",
+   "zone": 0,
+   "type": "Dead",
+   "positionX": -2853,
+   "positionY": -432
+  },
+  {
+   "planetId": "planet_014",
+   "zone": 0,
+   "type": "Dead",
+   "positionX": -3034,
+   "positionY": -300
+  },
+  {
+   "planetId": "notplayable_009",
+   "zone": 0,
+   "type": "NotPlayable",
+   "positionX": -3104,
+   "positionY": -404
+  },
+  {
+   "planetId": "notplayable_010",
+   "zone": 0,
+   "type": "NotPlayable",
+   "positionX": -2926,
+   "positionY": -328
+  },
+  {
+   "planetId": "notplayable_011",
+   "zone": 0,
+   "type": "NotPlayable",
+   "positionX": -3029,
+   "positionY": -497
+  },
+  {
+   "planetId": "planet_002",
+   "zone": 0,
+   "type": "Hive",
+   "positionX": -3603,
+   "positionY": 460
+  },
+  {
+   "planetId": "planet_018",
+   "zone": 0,
+   "type": "Mining",
+   "positionX": -3846,
+   "positionY": 505
+  },
+  {
+   "planetId": "notplayable_012",
+   "zone": 0,
+   "type": "NotPlayable",
+   "positionX": -3681,
+   "positionY": 394
+  },
+  {
+   "planetId": "planet_008",
+   "zone": 0,
+   "type": "Civilized",
+   "positionX": -3640,
+   "positionY": -494
+  },
+  {
+   "planetId": "planet_011",
+   "zone": 0,
+   "type": "Agri",
+   "positionX": -3441,
+   "positionY": -462
+  },
+  {
+   "planetId": "notplayable_013",
+   "zone": 0,
+   "type": "NotPlayable",
+   "positionX": -3738,
+   "positionY": -455
+  },
+  {
+   "planetId": "notplayable_014",
+   "zone": 0,
+   "type": "NotPlayable",
+   "positionX": -3607,
+   "positionY": -393
+  },
+  {
+   "planetId": "notplayable_015",
+   "zone": 0,
+   "type": "NotPlayable",
+   "positionX": -3513,
+   "positionY": -445
+  },
+  {
+   "planetId": "planet_009",
+   "zone": 0,
+   "type": "Civilized",
+   "positionX": -2887,
+   "positionY": -49
+  },
+  {
+   "planetId": "notplayable_016",
+   "zone": 0,
+   "type": "NotPlayable",
+   "positionX": -2727,
+   "positionY": -56
+  },
+  {
+   "planetId": "notplayable_017",
+   "zone": 0,
+   "type": "NotPlayable",
+   "positionX": -2802,
+   "positionY": 176
+  },
+  {
+   "planetId": "notplayable_018",
+   "zone": 0,
+   "type": "NotPlayable",
+   "positionX": -2746,
+   "positionY": 110
+  },
+  {
+   "planetId": "planet_012",
+   "zone": 0,
+   "type": "Agri",
+   "positionX": -3654,
+   "positionY": 162
+  },
+  {
+   "planetId": "planet_017",
+   "zone": 0,
+   "type": "Civilized",
+   "positionX": -3359,
+   "positionY": 217
+  },
+  {
+   "planetId": "notplayable_019",
+   "zone": 0,
+   "type": "NotPlayable",
+   "positionX": -3452,
+   "positionY": 344
+  },
+  {
+   "planetId": "notplayable_020",
+   "zone": 0,
+   "type": "NotPlayable",
+   "positionX": -3560,
+   "positionY": 202
+  },
+  {
+   "planetId": "notplayable_021",
+   "zone": 0,
+   "type": "NotPlayable",
+   "positionX": -3278,
+   "positionY": 331
+  },
+  {
+   "planetId": "planet_028",
+   "zone": 1,
+   "type": "Civilized",
+   "positionX": -1761,
+   "positionY": -282
+  },
+  {
+   "planetId": "planet_029",
+   "zone": 1,
+   "type": "Mining",
+   "positionX": -1906,
+   "positionY": -126
+  },
+  {
+   "planetId": "planet_030",
+   "zone": 1,
+   "type": "Civilized",
+   "positionX": -1929,
+   "positionY": -442
+  },
+  {
+   "planetId": "notplayable_022",
+   "zone": 1,
+   "type": "NotPlayable",
+   "positionX": -1982,
+   "positionY": -307
+  },
+  {
+   "planetId": "notplayable_023",
+   "zone": 1,
+   "type": "NotPlayable",
+   "positionX": -1932,
+   "positionY": -195
+  },
+  {
+   "planetId": "notplayable_024",
+   "zone": 1,
+   "type": "NotPlayable",
+   "positionX": -1851,
+   "positionY": -320
+  },
+  {
+   "planetId": "planet_022",
+   "zone": 1,
+   "type": "Hive",
+   "positionX": -1546,
+   "positionY": 243
+  },
+  {
+   "planetId": "planet_032",
+   "zone": 1,
+   "type": "Fortress",
+   "positionX": -1804,
+   "positionY": 390
+  },
+  {
+   "planetId": "notplayable_025",
+   "zone": 1,
+   "type": "NotPlayable",
+   "positionX": -1656,
+   "positionY": 326
+  },
+  {
+   "planetId": "notplayable_026",
+   "zone": 1,
+   "type": "NotPlayable",
+   "positionX": -1720,
+   "positionY": 518
+  },
+  {
+   "planetId": "notplayable_027",
+   "zone": 1,
+   "type": "NotPlayable",
+   "positionX": -1506,
+   "positionY": 353
+  },
+  {
+   "planetId": "planet_035",
+   "zone": 1,
+   "type": "Agri",
+   "positionX": -2450,
+   "positionY": 185
+  },
+  {
+   "planetId": "planet_036",
+   "zone": 1,
+   "type": "Mining",
+   "positionX": -2193,
+   "positionY": 334
+  },
+  {
+   "planetId": "planet_020",
+   "zone": 1,
+   "type": "Civilized",
+   "positionX": -2513,
+   "positionY": 456
+  },
+  {
+   "planetId": "notplayable_028",
+   "zone": 1,
+   "type": "NotPlayable",
+   "positionX": -2177,
+   "positionY": 347
+  },
+  {
+   "planetId": "planet_037",
+   "zone": 1,
+   "type": "Fortress",
+   "positionX": -1505,
+   "positionY": -302
+  },
+  {
+   "planetId": "notplayable_029",
+   "zone": 1,
+   "type": "NotPlayable",
+   "positionX": -1580,
+   "positionY": -446
+  },
+  {
+   "planetId": "planet_033",
+   "zone": 4,
+   "type": "Hive",
+   "positionX": 2504,
+   "positionY": -360
+  },
+  {
+   "planetId": "notplayable_030",
+   "zone": 4,
+   "type": "NotPlayable",
+   "positionX": 2562,
+   "positionY": -175
+  },
+  {
+   "planetId": "planet_044",
+   "zone": 4,
+   "type": "Feral",
+   "positionX": 1784,
+   "positionY": 474
+  },
+  {
+   "planetId": "planet_046",
+   "zone": 4,
+   "type": "Dead",
+   "positionX": 2136,
+   "positionY": 541
+  },
+  {
+   "planetId": "planet_136",
+   "zone": 2,
+   "type": "Hive",
+   "positionX": -1045,
+   "positionY": 366
+  },
+  {
+   "planetId": "notplayable_031",
+   "zone": 2,
+   "type": "NotPlayable",
+   "positionX": -1177,
+   "positionY": 259
+  },
+  {
+   "planetId": "notplayable_032",
+   "zone": 2,
+   "type": "NotPlayable",
+   "positionX": -1067,
+   "positionY": 287
+  },
+  {
+   "planetId": "notplayable_033",
+   "zone": 2,
+   "type": "NotPlayable",
+   "positionX": -1242,
+   "positionY": 448
+  },
+  {
+   "planetId": "planet_121",
+   "zone": 2,
+   "type": "Civilized",
+   "positionX": -851,
+   "positionY": -360
+  },
+  {
+   "planetId": "planet_122",
+   "zone": 2,
+   "type": "Agri",
+   "positionX": -1149,
+   "positionY": -384
+  },
+  {
+   "planetId": "planet_123",
+   "zone": 2,
+   "type": "Mining",
+   "positionX": -1075,
+   "positionY": -534
+  },
+  {
+   "planetId": "notplayable_034",
+   "zone": 2,
+   "type": "NotPlayable",
+   "positionX": -1053,
+   "positionY": -390
+  },
+  {
+   "planetId": "planet_048",
+   "zone": 4,
+   "type": "Fortress",
+   "positionX": 2123,
+   "positionY": 33
+  },
+  {
+   "planetId": "planet_050",
+   "zone": 4,
+   "type": "Hive",
+   "positionX": 1900,
+   "positionY": 21
+  },
+  {
+   "planetId": "planet_126",
+   "zone": 2,
+   "type": "Civilized",
+   "positionX": -1021,
+   "positionY": -71
+  },
+  {
+   "planetId": "planet_127",
+   "zone": 2,
+   "type": "Mining",
+   "positionX": -1214,
+   "positionY": 70
+  },
+  {
+   "planetId": "notplayable_035",
+   "zone": 2,
+   "type": "NotPlayable",
+   "positionX": -986,
+   "positionY": 21
+  },
+  {
+   "planetId": "planet_133",
+   "zone": 2,
+   "type": "Feral",
+   "positionX": -259,
+   "positionY": 413
+  },
+  {
+   "planetId": "planet_134",
+   "zone": 2,
+   "type": "Agri",
+   "positionX": -415,
+   "positionY": 404
+  },
+  {
+   "planetId": "planet_135",
+   "zone": 2,
+   "type": "Mining",
+   "positionX": -249,
+   "positionY": 197
+  },
+  {
+   "planetId": "notplayable_036",
+   "zone": 2,
+   "type": "NotPlayable",
+   "positionX": -192,
+   "positionY": 332
+  },
+  {
+   "planetId": "planet_128",
+   "zone": 2,
+   "type": "Civilized",
+   "positionX": -551,
+   "positionY": 71
+  },
+  {
+   "planetId": "planet_129",
+   "zone": 2,
+   "type": "Civilized",
+   "positionX": -842,
+   "positionY": 52
+  },
+  {
+   "planetId": "planet_130",
+   "zone": 2,
+   "type": "Agri",
+   "positionX": -642,
+   "positionY": 245
+  },
+  {
+   "planetId": "planet_124",
+   "zone": 2,
+   "type": "Fortress",
+   "positionX": -270,
+   "positionY": -448
+  },
+  {
+   "planetId": "planet_125",
+   "zone": 2,
+   "type": "Civilized",
+   "positionX": -516,
+   "positionY": -397
+  },
+  {
+   "planetId": "planet_093",
+   "zone": 4,
+   "type": "Feral",
+   "positionX": 1524,
+   "positionY": 59
+  },
+  {
+   "planetId": "planet_138",
+   "zone": 4,
+   "type": "Mining",
+   "positionX": 1773,
+   "positionY": 242
+  },
+  {
+   "planetId": "planet_139",
+   "zone": 4,
+   "type": "Agri",
+   "positionX": 1517,
+   "positionY": 317
+  },
+  {
+   "planetId": "planet_086",
+   "zone": 3,
+   "type": "Fortress",
+   "positionX": 271,
+   "positionY": -151
+  },
+  {
+   "planetId": "planet_091",
+   "zone": 3,
+   "type": "Civilized",
+   "positionX": 201,
+   "positionY": -409
+  },
+  {
+   "planetId": "notplayable_037",
+   "zone": 3,
+   "type": "NotPlayable",
+   "positionX": 290,
+   "positionY": -282
+  },
+  {
+   "planetId": "notplayable_038",
+   "zone": 3,
+   "type": "NotPlayable",
+   "positionX": 113,
+   "positionY": -347
+  },
+  {
+   "planetId": "notplayable_039",
+   "zone": 3,
+   "type": "NotPlayable",
+   "positionX": 264,
+   "positionY": -399
+  },
+  {
+   "planetId": "planet_103",
+   "zone": 3,
+   "type": "Civilized",
+   "positionX": 534,
+   "positionY": 159
+  },
+  {
+   "planetId": "planet_106",
+   "zone": 3,
+   "type": "Hive",
+   "positionX": 657,
+   "positionY": -66
+  },
+  {
+   "planetId": "notplayable_040",
+   "zone": 3,
+   "type": "NotPlayable",
+   "positionX": 754,
+   "positionY": 145
+  },
+  {
+   "planetId": "notplayable_041",
+   "zone": 3,
+   "type": "NotPlayable",
+   "positionX": 607,
+   "positionY": 143
+  },
+  {
+   "planetId": "notplayable_042",
+   "zone": 3,
+   "type": "NotPlayable",
+   "positionX": 495,
+   "positionY": -67
+  },
+  {
+   "planetId": "planet_104",
+   "zone": 3,
+   "type": "Civilized",
+   "positionX": 710,
+   "positionY": -541
+  },
+  {
+   "planetId": "planet_108",
+   "zone": 3,
+   "type": "Fortress",
+   "positionX": 501,
+   "positionY": -399
+  },
+  {
+   "planetId": "planet_119",
+   "zone": 3,
+   "type": "Agri",
+   "positionX": 814,
+   "positionY": -304
+  },
+  {
+   "planetId": "notplayable_043",
+   "zone": 3,
+   "type": "NotPlayable",
+   "positionX": 441,
+   "positionY": -463
+  },
+  {
+   "planetId": "notplayable_044",
+   "zone": 3,
+   "type": "NotPlayable",
+   "positionX": 481,
+   "positionY": -561
+  },
+  {
+   "planetId": "notplayable_045",
+   "zone": 3,
+   "type": "NotPlayable",
+   "positionX": 735,
+   "positionY": -408
+  },
+  {
+   "planetId": "planet_025",
+   "zone": 1,
+   "type": "Agri",
+   "positionX": -1994,
+   "positionY": 40
+  },
+  {
+   "planetId": "planet_026",
+   "zone": 1,
+   "type": "Civilized",
+   "positionX": -2176,
+   "positionY": -7
+  },
+  {
+   "planetId": "planet_027",
+   "zone": 1,
+   "type": "Agri",
+   "positionX": -2309,
+   "positionY": -515
+  },
+  {
+   "planetId": "planet_034",
+   "zone": 1,
+   "type": "Mining",
+   "positionX": -2542,
+   "positionY": -391
+  },
+  {
+   "planetId": "notplayable_046",
+   "zone": 1,
+   "type": "NotPlayable",
+   "positionX": -2335,
+   "positionY": -384
+  },
+  {
+   "planetId": "planet_031",
+   "zone": 1,
+   "type": "Civilized",
+   "positionX": -1670,
+   "positionY": 28
+  },
+  {
+   "planetId": "planet_052",
+   "zone": 1,
+   "type": "Dead",
+   "positionX": -1433,
+   "positionY": -68
+  },
+  {
+   "planetId": "notplayable_047",
+   "zone": 1,
+   "type": "NotPlayable",
+   "positionX": -1523,
+   "positionY": -66
+  },
+  {
+   "planetId": "notplayable_048",
+   "zone": 1,
+   "type": "NotPlayable",
+   "positionX": -1492,
+   "positionY": -152
+  },
+  {
+   "planetId": "planet_055",
+   "zone": 4,
+   "type": "Hive",
+   "positionX": 2576,
+   "positionY": 309
+  },
+  {
+   "planetId": "planet_058",
+   "zone": 4,
+   "type": "Fortress",
+   "positionX": 2300,
+   "positionY": 318
+  },
+  {
+   "planetId": "planet_137",
+   "zone": 4,
+   "type": "Agri",
+   "positionX": 2508,
+   "positionY": 149
+  },
+  {
+   "planetId": "notplayable_049",
+   "zone": 4,
+   "type": "NotPlayable",
+   "positionX": 2514,
+   "positionY": 361
+  },
+  {
+   "planetId": "notplayable_050",
+   "zone": 4,
+   "type": "NotPlayable",
+   "positionX": 2491,
+   "positionY": 87
+  },
+  {
+   "planetId": "notplayable_051",
+   "zone": 4,
+   "type": "NotPlayable",
+   "positionX": 2596,
+   "positionY": 247
+  },
+  {
+   "planetId": "planet_045",
+   "zone": 1,
+   "type": "Hive",
+   "positionX": -2527,
+   "positionY": -43
+  },
+  {
+   "planetId": "notplayable_052",
+   "zone": 1,
+   "type": "NotPlayable",
+   "positionX": -2254,
+   "positionY": -145
+  },
+  {
+   "planetId": "notplayable_053",
+   "zone": 1,
+   "type": "NotPlayable",
+   "positionX": -2337,
+   "positionY": 37
+  },
+  {
+   "planetId": "notplayable_054",
+   "zone": 1,
+   "type": "NotPlayable",
+   "positionX": -2444,
+   "positionY": -136
+  },
+  {
+   "planetId": "planet_021",
+   "zone": 4,
+   "type": "Civilized",
+   "positionX": 1665,
+   "positionY": -241
+  },
+  {
+   "planetId": "planet_054",
+   "zone": 4,
+   "type": "Fortress",
+   "positionX": 1737,
+   "positionY": -404
+  },
+  {
+   "planetId": "notplayable_055",
+   "zone": 4,
+   "type": "NotPlayable",
+   "positionX": 1601,
+   "positionY": -229
+  },
+  {
+   "planetId": "planet_131",
+   "zone": 2,
+   "type": "Fortress",
+   "positionX": -333,
+   "positionY": -140
+  },
+  {
+   "planetId": "planet_132",
+   "zone": 2,
+   "type": "Civilized",
+   "positionX": -171,
+   "positionY": -88
+  },
+  {
+   "planetId": "planet_063",
+   "zone": 4,
+   "type": "Feral",
+   "positionX": 2237,
+   "positionY": -286
+  },
+  {
+   "planetId": "planet_075",
+   "zone": 4,
+   "type": "Dead",
+   "positionX": 2029,
+   "positionY": -384
+  },
+  {
+   "planetId": "notplayable_056",
+   "zone": 4,
+   "type": "NotPlayable",
+   "positionX": 2115,
+   "positionY": -454
+  },
+  {
+   "planetId": "notplayable_057",
+   "zone": 4,
+   "type": "NotPlayable",
+   "positionX": 2238,
+   "positionY": -398
+  },
+  {
+   "planetId": "planet_015",
+   "zone": 3,
+   "type": "Civilized",
+   "positionX": 711,
+   "positionY": 490
+  },
+  {
+   "planetId": "notplayable_058",
+   "zone": 3,
+   "type": "NotPlayable",
+   "positionX": 704,
+   "positionY": 306
+  },
+  {
+   "planetId": "planet_114",
+   "zone": 3,
+   "type": "Agri",
+   "positionX": 1091,
+   "positionY": -452
+  },
+  {
+   "planetId": "planet_120",
+   "zone": 3,
+   "type": "Civilized",
+   "positionX": 1217,
+   "positionY": -221
+  },
+  {
+   "planetId": "notplayable_059",
+   "zone": 3,
+   "type": "NotPlayable",
+   "positionX": 1120,
+   "positionY": -223
+  },
+  {
+   "planetId": "notplayable_060",
+   "zone": 3,
+   "type": "NotPlayable",
+   "positionX": 1181,
+   "positionY": -309
+  },
+  {
+   "planetId": "notplayable_061",
+   "zone": 3,
+   "type": "NotPlayable",
+   "positionX": 1113,
+   "positionY": -348
+  },
+  {
+   "planetId": "planet_115",
+   "zone": 3,
+   "type": "Civilized",
+   "positionX": 1239,
+   "positionY": 346
+  },
+  {
+   "planetId": "planet_117",
+   "zone": 3,
+   "type": "Civilized",
+   "positionX": 977,
+   "positionY": 458
+  },
+  {
+   "planetId": "notplayable_062",
+   "zone": 3,
+   "type": "NotPlayable",
+   "positionX": 1171,
+   "positionY": 452
+  },
+  {
+   "planetId": "planet_016",
+   "zone": 0,
+   "type": "Mining",
+   "positionX": -3207,
+   "positionY": 0
+  },
+  {
+   "planetId": "planet_019",
+   "zone": 0,
+   "type": "Civilized",
+   "positionX": -3391,
+   "positionY": -158
+  },
+  {
+   "planetId": "planet_140",
+   "zone": 5,
+   "type": "Civilized",
+   "positionX": 2757,
+   "positionY": -89
+  },
+  {
+   "planetId": "planet_141",
+   "zone": 5,
+   "type": "Hive",
+   "positionX": 2978,
+   "positionY": -93
+  },
+  {
+   "planetId": "planet_142",
+   "zone": 5,
+   "type": "Mining",
+   "positionX": 2944,
+   "positionY": 139
+  },
+  {
+   "planetId": "notplayable_063",
+   "zone": 5,
+   "type": "NotPlayable",
+   "positionX": 2976,
+   "positionY": 194
+  },
+  {
+   "planetId": "notplayable_064",
+   "zone": 5,
+   "type": "NotPlayable",
+   "positionX": 2908,
+   "positionY": 65
+  },
+  {
+   "planetId": "notplayable_065",
+   "zone": 5,
+   "type": "NotPlayable",
+   "positionX": 2963,
+   "positionY": 73
+  },
+  {
+   "planetId": "planet_143",
+   "zone": 5,
+   "type": "Civilized",
+   "positionX": 2766,
+   "positionY": 267
+  },
+  {
+   "planetId": "notplayable_066",
+   "zone": 5,
+   "type": "NotPlayable",
+   "positionX": 2918,
+   "positionY": 331
+  },
+  {
+   "planetId": "notplayable_067",
+   "zone": 5,
+   "type": "NotPlayable",
+   "positionX": 2917,
+   "positionY": 379
+  },
+  {
+   "planetId": "notplayable_068",
+   "zone": 5,
+   "type": "NotPlayable",
+   "positionX": 2779,
+   "positionY": 482
+  },
+  {
+   "planetId": "planet_144",
+   "zone": 5,
+   "type": "Agri",
+   "positionX": 2993,
+   "positionY": -469
+  },
+  {
+   "planetId": "planet_145",
+   "zone": 5,
+   "type": "Mining",
+   "positionX": 3226,
+   "positionY": -504
+  },
+  {
+   "planetId": "planet_146",
+   "zone": 5,
+   "type": "Civilized",
+   "positionX": 3134,
+   "positionY": -300
+  },
+  {
+   "planetId": "notplayable_069",
+   "zone": 5,
+   "type": "NotPlayable",
+   "positionX": 3343,
+   "positionY": -329
+  },
+  {
+   "planetId": "planet_147",
+   "zone": 5,
+   "type": "Civilized",
+   "positionX": 3778,
+   "positionY": 211
+  },
+  {
+   "planetId": "notplayable_070",
+   "zone": 5,
+   "type": "NotPlayable",
+   "positionX": 3928,
+   "positionY": 187
+  },
+  {
+   "planetId": "notplayable_071",
+   "zone": 5,
+   "type": "NotPlayable",
+   "positionX": 3960,
+   "positionY": 51
+  },
+  {
+   "planetId": "notplayable_072",
+   "zone": 5,
+   "type": "NotPlayable",
+   "positionX": 3813,
+   "positionY": 92
+  },
+  {
+   "planetId": "planet_148",
+   "zone": 5,
+   "type": "Civilized",
+   "positionX": 3499,
+   "positionY": -182
+  },
+  {
+   "planetId": "planet_149",
+   "zone": 5,
+   "type": "Dead",
+   "positionX": 3548,
+   "positionY": -35
+  },
+  {
+   "planetId": "notplayable_073",
+   "zone": 5,
+   "type": "NotPlayable",
+   "positionX": 3459,
+   "positionY": -278
+  },
+  {
+   "planetId": "notplayable_074",
+   "zone": 5,
+   "type": "NotPlayable",
+   "positionX": 3732,
+   "positionY": 26
+  },
+  {
+   "planetId": "notplayable_075",
+   "zone": 5,
+   "type": "NotPlayable",
+   "positionX": 3654,
+   "positionY": -67
+  },
+  {
+   "planetId": "planet_150",
+   "zone": 5,
+   "type": "Fortress",
+   "positionX": 3324,
+   "positionY": 457
+  },
+  {
+   "planetId": "planet_151",
+   "zone": 5,
+   "type": "Agri",
+   "positionX": 3605,
+   "positionY": 500
+  },
+  {
+   "planetId": "notplayable_076",
+   "zone": 5,
+   "type": "NotPlayable",
+   "positionX": 3571,
+   "positionY": 553
+  },
+  {
+   "planetId": "notplayable_077",
+   "zone": 5,
+   "type": "NotPlayable",
+   "positionX": 3661,
+   "positionY": 516
+  },
+  {
+   "planetId": "notplayable_078",
+   "zone": 5,
+   "type": "NotPlayable",
+   "positionX": 3311,
+   "positionY": 520
+  },
+  {
+   "planetId": "planet_152",
+   "zone": 5,
+   "type": "Civilized",
+   "positionX": 3794,
+   "positionY": -376
+  },
+  {
+   "planetId": "planet_153",
+   "zone": 5,
+   "type": "Fortress",
+   "positionX": 3908,
+   "positionY": -159
+  },
+  {
+   "planetId": "notplayable_079",
+   "zone": 5,
+   "type": "NotPlayable",
+   "positionX": 3900,
+   "positionY": -544
+  },
+  {
+   "planetId": "planet_154",
+   "zone": 5,
+   "type": "Hive",
+   "positionX": 3255,
+   "positionY": 144
+  },
+  {
+   "planetId": "planet_155",
+   "zone": 5,
+   "type": "Civilized",
+   "positionX": 3219,
+   "positionY": -66
+  },
+  {
+   "planetId": "notplayable_080",
+   "zone": 5,
+   "type": "NotPlayable",
+   "positionX": 3241,
+   "positionY": -1
+  },
+  {
+   "planetId": "notplayable_081",
+   "zone": 5,
+   "type": "NotPlayable",
+   "positionX": 3558,
+   "positionY": 41
+  },
+  {
+   "planetId": "notplayable_082",
+   "zone": 5,
+   "type": "NotPlayable",
+   "positionX": 3171,
+   "positionY": -4
+  }
+ ],
+ "connections": [
+  {
+   "planet1": "planet_105",
+   "planet2": "planet_110"
+  },
+  {
+   "planet1": "planet_105",
+   "planet2": "planet_120"
+  },
+  {
+   "planet1": "planet_105",
+   "planet2": "planet_117"
+  },
+  {
+   "planet1": "planet_105",
+   "planet2": "planet_106"
+  },
+  {
+   "planet1": "planet_110",
+   "planet2": "planet_120"
+  },
+  {
+   "planet1": "planet_110",
+   "planet2": "planet_093"
+  },
+  {
+   "planet1": "planet_096",
+   "planet2": "planet_116"
+  },
+  {
+   "planet1": "planet_096",
+   "planet2": "planet_133"
+  },
+  {
+   "planet1": "planet_096",
+   "planet2": "planet_015"
+  },
+  {
+   "planet1": "planet_116",
+   "planet2": "planet_103"
+  },
+  {
+   "planet1": "planet_116",
+   "planet2": "planet_086"
+  },
+  {
+   "planet1": "planet_003",
+   "planet2": "planet_007"
+  },
+  {
+   "planet1": "planet_003",
+   "planet2": "planet_020"
+  },
+  {
+   "planet1": "planet_003",
+   "planet2": "planet_009"
+  },
+  {
+   "planet1": "planet_007",
+   "planet2": "planet_017"
+  },
+  {
+   "planet1": "planet_007",
+   "planet2": "planet_020"
+  },
+  {
+   "planet1": "planet_006",
+   "planet2": "planet_010"
+  },
+  {
+   "planet1": "planet_006",
+   "planet2": "planet_012"
+  },
+  {
+   "planet1": "planet_006",
+   "planet2": "planet_008"
+  },
+  {
+   "planet1": "planet_010",
+   "planet2": "planet_012"
+  },
+  {
+   "planet1": "planet_010",
+   "planet2": "planet_019"
+  },
+  {
+   "planet1": "planet_010",
+   "planet2": "planet_008"
+  },
+  {
+   "planet1": "planet_004",
+   "planet2": "planet_014"
+  },
+  {
+   "planet1": "planet_004",
+   "planet2": "planet_005"
+  },
+  {
+   "planet1": "planet_004",
+   "planet2": "planet_011"
+  },
+  {
+   "planet1": "planet_005",
+   "planet2": "planet_014"
+  },
+  {
+   "planet1": "planet_005",
+   "planet2": "planet_034"
+  },
+  {
+   "planet1": "planet_014",
+   "planet2": "planet_009"
+  },
+  {
+   "planet1": "planet_002",
+   "planet2": "planet_018"
+  },
+  {
+   "planet1": "planet_002",
+   "planet2": "planet_012"
+  },
+  {
+   "planet1": "planet_002",
+   "planet2": "planet_017"
+  },
+  {
+   "planet1": "planet_018",
+   "planet2": "planet_012"
+  },
+  {
+   "planet1": "planet_008",
+   "planet2": "planet_011"
+  },
+  {
+   "planet1": "planet_011",
+   "planet2": "planet_019"
+  },
+  {
+   "planet1": "planet_009",
+   "planet2": "planet_016"
+  },
+  {
+   "planet1": "planet_009",
+   "planet2": "planet_045"
+  },
+  {
+   "planet1": "planet_012",
+   "planet2": "planet_017"
+  },
+  {
+   "planet1": "planet_017",
+   "planet2": "planet_016"
+  },
+  {
+   "planet1": "planet_028",
+   "planet2": "planet_029"
+  },
+  {
+   "planet1": "planet_028",
+   "planet2": "planet_037"
+  },
+  {
+   "planet1": "planet_028",
+   "planet2": "planet_030"
+  },
+  {
+   "planet1": "planet_029",
+   "planet2": "planet_025"
+  },
+  {
+   "planet1": "planet_029",
+   "planet2": "planet_030"
+  },
+  {
+   "planet1": "planet_029",
+   "planet2": "planet_026"
+  },
+  {
+   "planet1": "planet_030",
+   "planet2": "planet_027"
+  },
+  {
+   "planet1": "planet_022",
+   "planet2": "planet_031"
+  },
+  {
+   "planet1": "planet_022",
+   "planet2": "planet_032"
+  },
+  {
+   "planet1": "planet_022",
+   "planet2": "planet_127"
+  },
+  {
+   "planet1": "planet_022",
+   "planet2": "planet_136"
+  },
+  {
+   "planet1": "planet_032",
+   "planet2": "planet_031"
+  },
+  {
+   "planet1": "planet_032",
+   "planet2": "planet_036"
+  },
+  {
+   "planet1": "planet_035",
+   "planet2": "planet_045"
+  },
+  {
+   "planet1": "planet_035",
+   "planet2": "planet_036"
+  },
+  {
+   "planet1": "planet_035",
+   "planet2": "planet_020"
+  },
+  {
+   "planet1": "planet_035",
+   "planet2": "planet_026"
+  },
+  {
+   "planet1": "planet_036",
+   "planet2": "planet_020"
+  },
+  {
+   "planet1": "planet_037",
+   "planet2": "planet_052"
+  },
+  {
+   "planet1": "planet_037",
+   "planet2": "planet_123"
+  },
+  {
+   "planet1": "planet_033",
+   "planet2": "planet_063"
+  },
+  {
+   "planet1": "planet_033",
+   "planet2": "planet_140"
+  },
+  {
+   "planet1": "planet_033",
+   "planet2": "planet_137"
+  },
+  {
+   "planet1": "planet_044",
+   "planet2": "planet_046"
+  },
+  {
+   "planet1": "planet_044",
+   "planet2": "planet_138"
+  },
+  {
+   "planet1": "planet_044",
+   "planet2": "planet_115"
+  },
+  {
+   "planet1": "planet_046",
+   "planet2": "planet_058"
+  },
+  {
+   "planet1": "planet_046",
+   "planet2": "planet_138"
+  },
+  {
+   "planet1": "planet_136",
+   "planet2": "planet_127"
+  },
+  {
+   "planet1": "planet_136",
+   "planet2": "planet_130"
+  },
+  {
+   "planet1": "planet_121",
+   "planet2": "planet_123"
+  },
+  {
+   "planet1": "planet_121",
+   "planet2": "planet_126"
+  },
+  {
+   "planet1": "planet_121",
+   "planet2": "planet_122"
+  },
+  {
+   "planet1": "planet_121",
+   "planet2": "planet_125"
+  },
+  {
+   "planet1": "planet_122",
+   "planet2": "planet_123"
+  },
+  {
+   "planet1": "planet_122",
+   "planet2": "planet_126"
+  },
+  {
+   "planet1": "planet_048",
+   "planet2": "planet_050"
+  },
+  {
+   "planet1": "planet_048",
+   "planet2": "planet_058"
+  },
+  {
+   "planet1": "planet_048",
+   "planet2": "planet_063"
+  },
+  {
+   "planet1": "planet_050",
+   "planet2": "planet_138"
+  },
+  {
+   "planet1": "planet_050",
+   "planet2": "planet_075"
+  },
+  {
+   "planet1": "planet_050",
+   "planet2": "planet_021"
+  },
+  {
+   "planet1": "planet_050",
+   "planet2": "planet_054"
+  },
+  {
+   "planet1": "planet_126",
+   "planet2": "planet_129"
+  },
+  {
+   "planet1": "planet_126",
+   "planet2": "planet_127"
+  },
+  {
+   "planet1": "planet_127",
+   "planet2": "planet_052"
+  },
+  {
+   "planet1": "planet_133",
+   "planet2": "planet_134"
+  },
+  {
+   "planet1": "planet_133",
+   "planet2": "planet_135"
+  },
+  {
+   "planet1": "planet_134",
+   "planet2": "planet_135"
+  },
+  {
+   "planet1": "planet_134",
+   "planet2": "planet_130"
+  },
+  {
+   "planet1": "planet_135",
+   "planet2": "planet_132"
+  },
+  {
+   "planet1": "planet_128",
+   "planet2": "planet_130"
+  },
+  {
+   "planet1": "planet_128",
+   "planet2": "planet_129"
+  },
+  {
+   "planet1": "planet_128",
+   "planet2": "planet_131"
+  },
+  {
+   "planet1": "planet_129",
+   "planet2": "planet_130"
+  },
+  {
+   "planet1": "planet_124",
+   "planet2": "planet_125"
+  },
+  {
+   "planet1": "planet_124",
+   "planet2": "planet_131"
+  },
+  {
+   "planet1": "planet_124",
+   "planet2": "planet_091"
+  },
+  {
+   "planet1": "planet_124",
+   "planet2": "planet_132"
+  },
+  {
+   "planet1": "planet_125",
+   "planet2": "planet_131"
+  },
+  {
+   "planet1": "planet_093",
+   "planet2": "planet_139"
+  },
+  {
+   "planet1": "planet_093",
+   "planet2": "planet_021"
+  },
+  {
+   "planet1": "planet_138",
+   "planet2": "planet_139"
+  },
+  {
+   "planet1": "planet_139",
+   "planet2": "planet_115"
+  },
+  {
+   "planet1": "planet_086",
+   "planet2": "planet_091"
+  },
+  {
+   "planet1": "planet_086",
+   "planet2": "planet_108"
+  },
+  {
+   "planet1": "planet_091",
+   "planet2": "planet_108"
+  },
+  {
+   "planet1": "planet_103",
+   "planet2": "planet_106"
+  },
+  {
+   "planet1": "planet_103",
+   "planet2": "planet_015"
+  },
+  {
+   "planet1": "planet_106",
+   "planet2": "planet_119"
+  },
+  {
+   "planet1": "planet_104",
+   "planet2": "planet_108"
+  },
+  {
+   "planet1": "planet_104",
+   "planet2": "planet_119"
+  },
+  {
+   "planet1": "planet_104",
+   "planet2": "planet_114"
+  },
+  {
+   "planet1": "planet_108",
+   "planet2": "planet_119"
+  },
+  {
+   "planet1": "planet_119",
+   "planet2": "planet_114"
+  },
+  {
+   "planet1": "planet_025",
+   "planet2": "planet_026"
+  },
+  {
+   "planet1": "planet_025",
+   "planet2": "planet_031"
+  },
+  {
+   "planet1": "planet_026",
+   "planet2": "planet_027"
+  },
+  {
+   "planet1": "planet_027",
+   "planet2": "planet_034"
+  },
+  {
+   "planet1": "planet_034",
+   "planet2": "planet_045"
+  },
+  {
+   "planet1": "planet_031",
+   "planet2": "planet_052"
+  },
+  {
+   "planet1": "planet_055",
+   "planet2": "planet_137"
+  },
+  {
+   "planet1": "planet_055",
+   "planet2": "planet_143"
+  },
+  {
+   "planet1": "planet_055",
+   "planet2": "planet_058"
+  },
+  {
+   "planet1": "planet_058",
+   "planet2": "planet_137"
+  },
+  {
+   "planet1": "planet_137",
+   "planet2": "planet_143"
+  },
+  {
+   "planet1": "planet_021",
+   "planet2": "planet_054"
+  },
+  {
+   "planet1": "planet_021",
+   "planet2": "planet_120"
+  },
+  {
+   "planet1": "planet_054",
+   "planet2": "planet_075"
+  },
+  {
+   "planet1": "planet_131",
+   "planet2": "planet_132"
+  },
+  {
+   "planet1": "planet_063",
+   "planet2": "planet_075"
+  },
+  {
+   "planet1": "planet_015",
+   "planet2": "planet_117"
+  },
+  {
+   "planet1": "planet_114",
+   "planet2": "planet_120"
+  },
+  {
+   "planet1": "planet_115",
+   "planet2": "planet_117"
+  },
+  {
+   "planet1": "planet_016",
+   "planet2": "planet_019"
+  },
+  {
+   "planet1": "planet_140",
+   "planet2": "planet_141"
+  },
+  {
+   "planet1": "planet_140",
+   "planet2": "planet_142"
+  },
+  {
+   "planet1": "planet_141",
+   "planet2": "planet_142"
+  },
+  {
+   "planet1": "planet_141",
+   "planet2": "planet_155"
+  },
+  {
+   "planet1": "planet_141",
+   "planet2": "planet_144"
+  },
+  {
+   "planet1": "planet_142",
+   "planet2": "planet_143"
+  },
+  {
+   "planet1": "planet_142",
+   "planet2": "planet_150"
+  },
+  {
+   "planet1": "planet_144",
+   "planet2": "planet_145"
+  },
+  {
+   "planet1": "planet_144",
+   "planet2": "planet_146"
+  },
+  {
+   "planet1": "planet_145",
+   "planet2": "planet_146"
+  },
+  {
+   "planet1": "planet_145",
+   "planet2": "planet_148"
+  },
+  {
+   "planet1": "planet_145",
+   "planet2": "planet_152"
+  },
+  {
+   "planet1": "planet_146",
+   "planet2": "planet_155"
+  },
+  {
+   "planet1": "planet_147",
+   "planet2": "planet_149"
+  },
+  {
+   "planet1": "planet_147",
+   "planet2": "planet_151"
+  },
+  {
+   "planet1": "planet_147",
+   "planet2": "planet_153"
+  },
+  {
+   "planet1": "planet_148",
+   "planet2": "planet_149"
+  },
+  {
+   "planet1": "planet_148",
+   "planet2": "planet_155"
+  },
+  {
+   "planet1": "planet_148",
+   "planet2": "planet_152"
+  },
+  {
+   "planet1": "planet_149",
+   "planet2": "planet_155"
+  },
+  {
+   "planet1": "planet_149",
+   "planet2": "planet_153"
+  },
+  {
+   "planet1": "planet_150",
+   "planet2": "planet_151"
+  },
+  {
+   "planet1": "planet_150",
+   "planet2": "planet_154"
+  },
+  {
+   "planet1": "planet_151",
+   "planet2": "planet_154"
+  },
+  {
+   "planet1": "planet_152",
+   "planet2": "planet_153"
+  },
+  {
+   "planet1": "planet_154",
+   "planet2": "planet_155"
+  }
+ ]
+}

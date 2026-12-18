@@ -10,6 +10,10 @@ import { isClientVersionAcceptable, STALE_CLIENT_MESSAGE } from "./client-versio
 import { isInRolloverWindow, msUntilRolloverWindowEnds } from "../src/rollover-window";
 import { parseOffenseTeams } from "../src/guild-war/offense-teams";
 
+// Duplicated from src/pvp/board-image.ts's BOARD_ASSET_ORIGIN, which can't be imported here (that
+// module pulls in @tauri-apps/api, which has no place in the Workers runtime).
+const PRODUCTION_ORIGIN = "https://tacops.cpunerd.workers.dev";
+
 interface Env {
   DB: D1Database;
   POLLER_USER_ID: string;
@@ -209,6 +213,18 @@ export default {
       const body = (await request.json()) as SetOffenseTeamsRequestBody;
       const result = await setUserPreferenceColumn(env.DB, body.userHash, body.secretHash, "offense_teams", parseOffenseTeams(body.teams));
       return result.ok ? new Response(null, { status: 204 }) : Response.json({ error: result.error }, { status: 403 });
+    }
+
+    // Local-dev fallback for the board spawn-point manifest. In production this file is a static
+    // asset (deployed alongside dist/, see src/pvp/board-image.ts) and is served before this Worker
+    // ever runs, so this route is only reached where the file isn't in dist/ - i.e. `wrangler dev`.
+    // The client fetches it same-origin (a direct cross-origin fetch from localhost is blocked:
+    // the production asset server sends no Access-Control-Allow-Origin), so proxy it here instead.
+    // Guarded on not being the production origin itself, so a missing production asset 404s
+    // instead of this Worker fetching itself in a loop. Only touches tacops's own static files,
+    // never the game's servers, so no rollover gating (see AGENTS.md).
+    if (url.pathname === "/spawn-points.json" && request.method === "GET" && url.origin !== PRODUCTION_ORIGIN) {
+      return fetch(`${PRODUCTION_ORIGIN}/spawn-points.json`);
     }
 
     if (url.pathname === "/insights" && request.method === "GET") {

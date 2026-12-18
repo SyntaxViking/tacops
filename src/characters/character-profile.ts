@@ -2,7 +2,7 @@ import characterData from "../assets/character-data.json";
 import abilityData from "../assets/ability-data.json";
 import itemData from "../assets/character-power-items.json";
 
-interface AttackProfile {
+export interface AttackProfile {
   pierce: string;
   hitCount: number;
   range?: number;
@@ -97,6 +97,19 @@ export function relicAbilityDamageProfiles(relicAbilities: unknown): string[] {
     if (ability) addDamageProfilesFrom(profiles, ability);
   }
   return [...profiles];
+}
+
+export interface CharacterAttacks {
+  melee: AttackProfile;
+  ranged: AttackProfile | null;
+}
+
+export function getCharacterAttacks(characterId: string): CharacterAttacks {
+  const character = characterById.get(characterId);
+  if (!character) {
+    throw new Error(`Unknown character id: ${characterId}`);
+  }
+  return { melee: character.meleeAttack, ranged: character.rangedAttack ?? null };
 }
 
 // extraDamageProfiles are the player's own additions (see equippedRelicDamageProfiles) - omitted
