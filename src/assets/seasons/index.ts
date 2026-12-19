@@ -19,15 +19,19 @@ import planetData_1_41 from "./1.41/planet-data.json";
 import sectorMap_1_41 from "./1.41/sector-map.json";
 import planetData_1_43 from "./1.43/planet-data.json";
 import sectorMap_1_43 from "./1.43/sector-map.json";
+import planetData_1_45 from "./1.45/planet-data.json";
+import sectorMap_1_45 from "./1.45/sector-map.json";
 
 const PLANET_DATA_BY_SEASON: Record<Season, unknown> = {
   "1.41": planetData_1_41,
   "1.43": planetData_1_43,
+  "1.45": planetData_1_45,
 };
 
 const SECTOR_MAP_BY_SEASON: Record<Season, unknown> = {
   "1.41": sectorMap_1_41,
   "1.43": sectorMap_1_43,
+  "1.45": sectorMap_1_45,
 };
 
 export function getPlanetData(nowMs: number = Date.now()): unknown {

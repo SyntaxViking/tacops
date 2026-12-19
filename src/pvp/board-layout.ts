@@ -1,6 +1,5 @@
 import { isTauri } from "@tauri-apps/api/core";
 import { invokeWithTimeout } from "../api/invoke-with-timeout";
-import { BOARD_ASSET_ORIGIN } from "./board-image";
 
 export interface SpawnPoint {
   index: number;
@@ -55,8 +54,13 @@ export function fetchSpawnPointManifest(): Promise<SpawnPointManifest> {
   return cachedManifest;
 }
 
+// Same-origin (relative) on purpose, not BOARD_ASSET_ORIGIN: from localhost a direct cross-origin
+// fetch of the production copy is blocked by CORS (the production asset server sends no
+// Access-Control-Allow-Origin - unlike the board images, which are plain <img> tags and don't need
+// it). In production this resolves to the real static file; under `wrangler dev` the Worker proxies
+// it from production (worker/index.ts), and under plain `vite dev` vite.config.ts's proxy does.
 function fetchWebManifest(): Promise<SpawnPointManifest> {
-  return fetch(`${BOARD_ASSET_ORIGIN}/spawn-points.json`).then((res) => {
+  return fetch("/spawn-points.json").then((res) => {
     if (!res.ok) {
       throw new Error(`failed to fetch spawn-points.json: HTTP ${res.status}`);
     }

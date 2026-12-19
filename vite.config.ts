@@ -52,5 +52,11 @@ export default defineConfig(async () => ({
       // 3. tell Vite to ignore watching `src-tauri`
       ignored: ["**/src-tauri/**"],
     },
+    // Plain `vite dev` has no Worker behind it, so the Arena/Onslaught/Guild War spawn-point manifest
+    // (fetched same-origin by src/pvp/board-layout.ts) is proxied from production instead - see
+    // worker/index.ts's equivalent route for `wrangler dev`.
+    proxy: {
+      "/spawn-points.json": { target: "https://tacops.cpunerd.workers.dev", changeOrigin: true },
+    },
   },
 }));

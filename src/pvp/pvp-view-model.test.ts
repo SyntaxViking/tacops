@@ -128,6 +128,19 @@ describe("getPvpOpponentCard", () => {
     expect(card.ratingLoss).toBe(15);
   });
 
+  it("keeps characters in the response's lineup order (deployment/move order), whatever order units.units lists them in", () => {
+    // Lineup deliberately neither alphabetical nor the same as units.units' own key order.
+    const lineup = ["ultraInceptorSgt", "ultraCalgar", "ultraTigurius", "ultraApothecary", "ultraEliminatorSgt"];
+    const card = getPvpOpponentCard({
+      ...encounter,
+      opponent: { ...encounter.opponent, units: { ...encounter.opponent.units, lineup: { pvp: lineup } } },
+    });
+
+    const characterIds = card.units.flatMap((unit) => (unit.kind === "character" ? [unit.characterId] : []));
+    expect(characterIds).toEqual(lineup);
+    expect(card.lineup).toEqual(lineup);
+  });
+
   it("resolves progressionIndex 16 end-to-end to a Mythic rarity icon and a one-blue-star cluster", () => {
     const card = getPvpOpponentCard(encounter);
     const tigurius = card.units[0];

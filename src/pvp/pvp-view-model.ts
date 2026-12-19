@@ -10,6 +10,7 @@ import { getMowProfile, mowPortraitUrl } from "../mow/mow-profile";
 import { getPowerItemInfo, itemFrameTiers } from "./pvp-equipment";
 import { itemIconUrl, itemFrameUrl } from "./item-icon";
 import { avatarUrl, avatarFrameUrl } from "./avatar";
+import { getPvpCharacterDetails, type PvpCharacterDetails } from "./pvp-character-details";
 import type { RawPvpEncounter, RawPvpItemInstance, RawPvpUnit } from "../api/types";
 
 export interface PvpEquipmentSlot {
@@ -37,6 +38,9 @@ export interface PvpCharacterSlot extends PvpSlotCommon {
   // Fixed 3 slots (every character's itemSlots has exactly 3 entries - see character-data.json),
   // null for an unfilled slot.
   equipment: (PvpEquipmentSlot | null)[];
+  // Null when the stat breakdown couldn't be computed (see getPvpCharacterDetails) - the slot
+  // still renders, it just isn't clickable.
+  details: PvpCharacterDetails | null;
 }
 
 // No equipment field at all (not just empty) - Machine of War units have no items in the raw
@@ -98,6 +102,7 @@ export function getPvpCharacterSlot(
   try {
     const stars = ProgressionIndexMapper.toStars(unit.progressionIndex);
     const rarity = ProgressionIndexMapper.toRarity(unit.progressionIndex);
+    const equipment = EQUIPMENT_SLOT_KEYS.map((slotKey) => getPvpEquipmentSlot(unit.items?.[slotKey], itemsById));
     return {
       kind: "character",
       characterId,
@@ -109,7 +114,8 @@ export function getPvpCharacterSlot(
       starIconUrls: starIconUrls(stars),
       activeLevel: unit.active ?? null,
       passiveLevel: unit.passive ?? null,
-      equipment: EQUIPMENT_SLOT_KEYS.map((slotKey) => getPvpEquipmentSlot(unit.items?.[slotKey], itemsById)),
+      equipment,
+      details: getPvpCharacterDetails(characterId, unit, itemsById, equipment),
     };
   } catch (error) {
     console.error(`[pvp] getPvpCharacterSlot failed for ${characterId}`, error);
