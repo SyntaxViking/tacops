@@ -120,6 +120,8 @@ export const CHARACTER_PORTRAIT_FILE: Record<string, string> = {
   lostaBile: "ui_image_RoundPortrait_losta_bile_01.png",
   lostaFearmonger: "ui_image_RoundPortrait_losta_fearmonger_01.png",
   astarTerminator: "ui_image_RoundPortrait_astar_terminator_01.png",
+  astarLibrarian: "ui_image_RoundPortrait_astar_librarian_01.png",
+  templGrimaldus: "ui_image_RoundPortrait_templ_grimaldus_01.png",
 };
 
 export function characterPortraitUrl(characterId: string): string {

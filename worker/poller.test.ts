@@ -1,16 +1,34 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { relevantPlanetIds } from "./poller";
 
+// A made-up season, so these tests check the rule (which planets count in which phase) and not any
+// real season's planet counts.
+vi.mock("../src/assets/seasons", () => ({
+  getPlanetData: () => [
+    { planetId: "a", zone: 0 },
+    { planetId: "b", zone: 0 },
+    { planetId: "c", zone: 1 },
+    { planetId: "d", zone: 2 },
+    { planetId: "e", zone: 2 },
+    { planetId: "f", zone: 2 },
+  ],
+  getSectorMapData: () => ({ planets: [], connections: [] }),
+}));
+
 describe("relevantPlanetIds", () => {
-  it("returns all 143 planets during STRUGGLE", () => {
-    expect(relevantPlanetIds("STRUGGLE", null)).toHaveLength(143);
+  it("returns every planet during STRUGGLE, whatever zone is active", () => {
+    expect(relevantPlanetIds("STRUGGLE", null)).toEqual(["a", "b", "c", "d", "e", "f"]);
+    expect(relevantPlanetIds("STRUGGLE", 1)).toEqual(["a", "b", "c", "d", "e", "f"]);
   });
 
-  it("returns just the active zone's planets during CRUSADE, matching planet-data.json's real zone sizes", () => {
-    const zoneSizes = [24, 24, 24, 24, 23, 24];
-    zoneSizes.forEach((size, zone) => {
-      expect(relevantPlanetIds("CRUSADE", zone)).toHaveLength(size);
-    });
+  it("returns just the active zone's planets during CRUSADE", () => {
+    expect(relevantPlanetIds("CRUSADE", 0)).toEqual(["a", "b"]);
+    expect(relevantPlanetIds("CRUSADE", 1)).toEqual(["c"]);
+    expect(relevantPlanetIds("CRUSADE", 2)).toEqual(["d", "e", "f"]);
+  });
+
+  it("returns nothing for a CRUSADE zone that has no planets", () => {
+    expect(relevantPlanetIds("CRUSADE", 9)).toEqual([]);
   });
 
   it("returns nothing during DOWNTIME or an unknown phase", () => {
