@@ -1,11 +1,18 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { seedPlanetRefreshStateFromCache, toSeededPlanetLeaderboard } from "./crusade-cache-seed";
 import type { CrusadeCacheResponse } from "./fetch-crusade-cache";
 import type { SharedPlanetLeaderboard } from "./types";
 
-const CRUSADE_ID = "crusade1";
-const SEASON = 3;
 const now = Date.now();
+
+// A made-up season, so these tests check the seeding rule and not any real season's planets.
+vi.mock("../assets/seasons", () => ({
+  getPlanetData: () => [
+    { planetId: "p-zone0-a", name: "A", zone: 0 },
+    { planetId: "p-zone0-b", name: "B", zone: 0 },
+    { planetId: "p-zone1", name: "C", zone: 1 },
+  ],
+}));
 
 // The cache stores the crusade snapshot completely untouched (see worker/poller.ts) - this fixture
 // mirrors the real envelope shape, not the already-unwrapped eventResponseData.
@@ -14,8 +21,8 @@ function crusadeRaw(overrides: Record<string, unknown> = {}) {
     eventResults: [
       {
         eventResponseData: {
-          crusadeId: CRUSADE_ID,
-          seasonNumber: SEASON,
+          crusadeId: "crusade1",
+          seasonNumber: 3,
           chosenSide: "for",
           forFactionId: "Ultramarines",
           againstFactionId: "Necrons",
@@ -23,8 +30,9 @@ function crusadeRaw(overrides: Record<string, unknown> = {}) {
           crusadePhases: [{ phase: "CRUSADE", zone: "zone1", startsOn: now - 1000, endsOn: now + 1_000_000 }],
           strugglePhase: { phase: "STRUGGLE", startsOn: now + 2_000_000, endsOn: now + 3_000_000 },
           planetsData: [
-            { planetId: "planet_003", sideOwner: "for", ownedByFaction: "Ultramarines", pointsFor: 100, pointsAgainst: 50 },
-            { planetId: "planet_002", sideOwner: "for", ownedByFaction: "Ultramarines", pointsFor: 80, pointsAgainst: 20 },
+            { planetId: "p-zone0-a", sideOwner: "for", ownedByFaction: "Ultramarines", pointsFor: 100, pointsAgainst: 50 },
+            { planetId: "p-zone0-b", sideOwner: "for", ownedByFaction: "Ultramarines", pointsFor: 80, pointsAgainst: 20 },
+            { planetId: "p-zone1", sideOwner: "against", ownedByFaction: "Necrons", pointsFor: 10, pointsAgainst: 90 },
           ],
           ...overrides,
         },
@@ -46,10 +54,9 @@ describe("seedPlanetRefreshStateFromCache", () => {
     const result = seedPlanetRefreshStateFromCache(cache);
     expect(result.crusadeData?.phase).toBe("CRUSADE");
     // "zone1" (1-based, from the raw phase schedule) maps to activeZone 0 (0-based, findActivePhase's
-    // convention) - planet_003/planet_002 are both zone 0 in planet-data.json, so both are active.
-    expect(result.planetRefreshState.has("planet_003")).toBe(true);
-    expect(result.planetRefreshState.has("planet_002")).toBe(true);
-    const entry = result.planetRefreshState.get("planet_003");
+    // convention), so only the zone-0 planets are seeded.
+    expect([...result.planetRefreshState.keys()].sort()).toEqual(["p-zone0-a", "p-zone0-b"]);
+    const entry = result.planetRefreshState.get("p-zone0-a");
     expect(entry?.leaderboard).toBeNull();
     expect(entry?.lastSuccessAt).toBeNull();
     expect(entry?.lastAttemptAt).toBeNull();
@@ -67,8 +74,7 @@ describe("seedPlanetRefreshStateFromCache", () => {
     };
     const result = seedPlanetRefreshStateFromCache(cache);
     expect(result.crusadeData?.phase).toBe("STRUGGLE");
-    expect(result.planetRefreshState.has("planet_003")).toBe(true);
-    expect(result.planetRefreshState.has("planet_002")).toBe(true);
+    expect([...result.planetRefreshState.keys()].sort()).toEqual(["p-zone0-a", "p-zone0-b", "p-zone1"]);
   });
 });
 

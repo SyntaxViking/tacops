@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   MAX_DOT_RADIUS,
   MIN_DOT_RADIUS,
@@ -16,6 +16,18 @@ import {
 } from "./crusade-sector-map-view-model";
 import type { ConquestProgress } from "./crusade-domination-view-model";
 import type { CrusadePlanet, CrusadeSectorMap } from "../api/types";
+
+// A made-up season's static planet data, so the static-lookup tests below check the rule (names and
+// point values come from planet-data.json, not the live response or the sector map's tile type)
+// instead of any real season's planets.
+vi.mock("../assets/seasons", () => ({
+  getPlanetData: () => [
+    { planetId: "static-hive", name: "Static Hive", zone: 0, type: "Hive" },
+    { planetId: "static-agri", name: "Static Agri", zone: 0, type: "Agri" },
+    { planetId: "static-mining", name: "Static Mining", zone: 0, type: "Mining" },
+    { planetId: "static-civ", name: "Static Civilized", zone: 0, type: "Civilized" },
+  ],
+}));
 
 function crusadePlanet(overrides: Partial<CrusadePlanet> = {}): CrusadePlanet {
   return { planetId: "planet_001", name: "Test Planet", zone: 0, ...overrides };
@@ -69,38 +81,42 @@ describe("computeSectorMap", () => {
   });
 
   it("falls back to the static per-season name when a planet has no live CrusadePlanet entry yet", () => {
-    // planet_016 is "Steadfast" in the currently-active season's real planet-data.json (see
-    // src/assets/seasons) - crusadePlanets deliberately has no entry for it at all, matching a
-    // planet the live GET_CRUSADE response hasn't started including yet (e.g. a newly-added
-    // season planet) - the node should still get its real name, not the raw planetId.
+    // crusadePlanets deliberately has no entry at all, matching a planet the live GET_CRUSADE
+    // response hasn't started including yet - the node should still get its real name from the
+    // static planet data, not the raw planetId.
     const sectorMap: CrusadeSectorMap = {
-      planets: [{ planetId: "planet_016", zone: 0, type: "Fortress", positionX: 0, positionY: 0 }],
+      planets: [{ planetId: "static-hive", zone: 0, type: "Fortress", positionX: 0, positionY: 0 }],
       connections: [],
     };
     const result = computeSectorMap(0, sectorMap, []);
-    expect(result.nodes[0].name).toBe("Steadfast");
+    expect(result.nodes[0].name).toBe("Static Hive");
+  });
+
+  it("falls back to the raw planetId when the static data doesn't know the planet either", () => {
+    const sectorMap: CrusadeSectorMap = {
+      planets: [{ planetId: "unknown-planet", zone: 0, type: "Fortress", positionX: 0, positionY: 0 }],
+      connections: [],
+    };
+    expect(computeSectorMap(0, sectorMap, []).nodes[0].name).toBe("unknown-planet");
   });
 
   it("derives pointsWorth/resourceIcon from the static per-season planet type, not the sector map's own tile type", () => {
-    // planet_002 (Hive), planet_011 (Agri), planet_010 (Mining), planet_003 (Civilized) are real
-    // entries in the currently-active season's planet-data.json (see src/assets/seasons) - the
-    // sector map's own `type` ("Fortress" below, the visual tile category) is deliberately
-    // different from all of them, to prove pointsWorth/resourceIcon read the static type, not this
-    // field.
+    // The sector map's own `type` ("Fortress" below, the visual tile category) is deliberately
+    // different from every static type, to prove pointsWorth/resourceIcon read the static type.
     const sectorMap: CrusadeSectorMap = {
       planets: [
-        { planetId: "planet_002", zone: 0, type: "Fortress", positionX: 0, positionY: 0 },
-        { planetId: "planet_011", zone: 0, type: "Fortress", positionX: 1, positionY: 0 },
-        { planetId: "planet_010", zone: 0, type: "Fortress", positionX: 2, positionY: 0 },
-        { planetId: "planet_003", zone: 0, type: "Fortress", positionX: 3, positionY: 0 },
+        { planetId: "static-hive", zone: 0, type: "Fortress", positionX: 0, positionY: 0 },
+        { planetId: "static-agri", zone: 0, type: "Fortress", positionX: 1, positionY: 0 },
+        { planetId: "static-mining", zone: 0, type: "Fortress", positionX: 2, positionY: 0 },
+        { planetId: "static-civ", zone: 0, type: "Fortress", positionX: 3, positionY: 0 },
       ],
       connections: [],
     };
     const result = computeSectorMap(0, sectorMap, []);
-    expect(result.nodes.find((n) => n.planetId === "planet_002")).toMatchObject({ pointsWorth: 3, resourceIcon: null });
-    expect(result.nodes.find((n) => n.planetId === "planet_011")).toMatchObject({ pointsWorth: 1, resourceIcon: "energy" });
-    expect(result.nodes.find((n) => n.planetId === "planet_010")).toMatchObject({ pointsWorth: 1, resourceIcon: "gold" });
-    expect(result.nodes.find((n) => n.planetId === "planet_003")).toMatchObject({ pointsWorth: 1, resourceIcon: null });
+    expect(result.nodes.find((n) => n.planetId === "static-hive")).toMatchObject({ pointsWorth: 3, resourceIcon: null });
+    expect(result.nodes.find((n) => n.planetId === "static-agri")).toMatchObject({ pointsWorth: 1, resourceIcon: "energy" });
+    expect(result.nodes.find((n) => n.planetId === "static-mining")).toMatchObject({ pointsWorth: 1, resourceIcon: "gold" });
+    expect(result.nodes.find((n) => n.planetId === "static-civ")).toMatchObject({ pointsWorth: 1, resourceIcon: null });
   });
 
   it("carries each node's raw pointsFor/pointsAgainst, defaulting to 0 with no live CrusadePlanet entry", () => {
