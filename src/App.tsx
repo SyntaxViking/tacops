@@ -25,6 +25,8 @@ import { RequiredCharacterPool } from "./components/RequiredCharacterPool";
 import { ResourceTokens } from "./components/ResourceTokens";
 import { BuildTimestamp } from "./components/BuildTimestamp";
 import { CrusadePointsRateIndicator } from "./components/CrusadePointsRateIndicator";
+import { fetchExpansionPointsHistory } from "./api/fetch-expansion-points-history";
+import { computeExpansionHourlyRate, sumExpansionPoints, type ExpansionPointsSample } from "./crusade/expansion-points-history";
 import { RolloverCooldownModal } from "./components/RolloverCooldownModal";
 import { msUntilRolloverWindowEnds } from "./rollover-window";
 import { StaleVersionBanner } from "./components/StaleVersionBanner";
@@ -248,6 +250,9 @@ export function App() {
   // account-agnostic data (the same open /api/planet-history-all endpoint everyone reads), so this
   // starts and keeps refreshing independent of go()/crusadeSessionId/activeTab.
   const [planetHistoryByPlanet, setPlanetHistoryByPlanet] = useState<Map<string, TrackedPlanetSample[]>>(new Map());
+  // Map-wide points history for the Expansion phase, behind the Points/hour indicator (Domination's
+  // per-planet history above has nothing for Expansion) - refetched alongside it, see below.
+  const [expansionPointsHistory, setExpansionPointsHistory] = useState<ExpansionPointsSample[]>([]);
   // Bumped on every scheduler effect setup/teardown so a stale in-flight fetch from a torn-down
   // session (a previous GO, unmount, or React StrictMode's dev-mode double-invoke) can never
   // commit into a newer session's state.
@@ -1141,8 +1146,10 @@ export function App() {
   useEffect(() => {
     let cancelled = false;
     async function load() {
-      const history = await fetchAllPlanetHistory();
-      if (!cancelled) setPlanetHistoryByPlanet(history);
+      const [history, expansionHistory] = await Promise.all([fetchAllPlanetHistory(), fetchExpansionPointsHistory()]);
+      if (cancelled) return;
+      setPlanetHistoryByPlanet(history);
+      setExpansionPointsHistory(expansionHistory);
     }
     void load();
     const interval = setInterval(load, 5 * 60 * 1000);
@@ -1321,7 +1328,12 @@ export function App() {
     await saveJsonFile(contents, `tacops-${environment}-player-data.json`);
   }
 
-  const totalHourlyRate = computeTotalHourlyRate(crusadeData?.planets ?? [], planetHistoryByPlanet, Date.now());
+  // Expansion planets have no capture thresholds, so the per-planet Domination rate is always 0
+  // there - use the map-wide points history instead.
+  const totalHourlyRate =
+    crusadeData?.phase === "CRUSADE"
+      ? computeExpansionHourlyRate(expansionPointsHistory, sumExpansionPoints(crusadeData.planets), Date.now())
+      : computeTotalHourlyRate(crusadeData?.planets ?? [], planetHistoryByPlanet, Date.now());
 
   return (
     <main
