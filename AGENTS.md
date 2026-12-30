@@ -153,6 +153,18 @@ correctly - the first touch (even just a read) after the switch auto-resets a re
 **Never remove this season tag or let an entry get written/read without checking it against
 `activeSeason()`** - that reopens the exact cross-season data-mixing bug this exists to prevent.
 
+## Expansion points history (`worker/expansion-points-history.ts`)
+
+The top-right "Points/hour" indicator is driven by per-planet capture thresholds during Domination,
+which Expansion (CRUSADE) planets don't have - so Expansion needs its own source. The poller appends
+`[atMs, imperialPoints, devastationPoints]` (summed `pointsFor`/`pointsAgainst` over every planet) to a
+single JSON-array row in `expansion_points_history` (migrations/0012) each cycle while the phase is
+CRUSADE, trimmed so the oldest sample is a bit over an hour before the newest
+(`src/crusade/expansion-points-history.ts`). Served by `GET /api/expansion-points-history`. The poller
+write and the endpoint both tolerate the table not existing yet, so the code can deploy before
+`npx wrangler d1 migrations apply tacops-analytics --remote` is run - but the indicator stays at +0
+until it is.
+
 ## Deploying the Worker (`board-assets/`)
 
 `board-assets/` (PVP board background images + spawn-point manifest, used by the Arena tab) is
