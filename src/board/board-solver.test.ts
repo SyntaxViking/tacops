@@ -9,6 +9,7 @@ import {
   type GroupRequirement,
   type RosterCharacter,
 } from "./board-solver";
+import { isXpCapped } from "./xp-gain";
 import { Rank } from "../rank/rank.enum";
 import { Rarity } from "../rarity/rarity.enum";
 import type { CharacterProfile } from "../characters/character-profile";
@@ -69,11 +70,15 @@ function profile(overrides: Partial<CharacterProfile> = {}): CharacterProfile {
 }
 
 function character(id: string, overrides: Partial<RosterCharacter> = {}): RosterCharacter {
+  const rarity = overrides.rarity ?? Rarity.Epic;
+  const xpLevel = overrides.xpLevel ?? 0;
   return {
     id,
     rank: Rank.Gold1,
-    rarity: Rarity.Epic,
-    xpLevel: 0,
+    rarity,
+    xpLevel,
+    // Derived from the per-rarity cap, as buildRoster does by default - override to test otherwise.
+    xpCapped: isXpCapped(rarity, xpLevel),
     power: null,
     profile: profile(),
     isFavorited: false,
@@ -325,6 +330,37 @@ describe("solveBoardAssignment", () => {
     const { assignment } = solveBoardAssignment([openBoard], [capped, growing], ["rarity", "intel", "crusadeBomb", "crusadeNpc"]);
 
     expect(assignment.get("exp")!.optionalCharacterIds).toEqual(["ultraTigurius"]);
+  });
+
+  describe("XP cap mode", () => {
+    const priority: Parameters<typeof solveBoardAssignment>[2] = ["rarity", "intel", "crusadeBomb", "crusadeNpc"];
+    const pastRarityCap: RawUnit = { id: "ultraEliminatorSgt", power: 9999, progressionIndex: 19, xpLevel: 60, rank: Rank.Adamantine2 - 1 };
+    const growing: RawUnit = { id: "ultraTigurius", power: 100, progressionIndex: 19, xpLevel: 10, rank: Rank.Adamantine2 - 1 };
+    const atMaxLevel: RawUnit = { ...pastRarityCap, xpLevel: 65 };
+    const openBoard = () => board({ rarity: "Common", category: "all_vanguard" });
+    const solve = (heroes: RawUnit[], mode: "rarity" | "maxLevel", skipLp: boolean) =>
+      solveBoardAssignment([openBoard()], heroes, priority, new Set(), new Set(), skipLp, undefined, mode).assignment.get("exp")!.optionalCharacterIds;
+
+    it.each([
+      ["LP", false],
+      ["greedy", true],
+    ])("(%s) by default avoids a unit that reached its rarity's XP cap", (_name, skipLp) => {
+      expect(solve([pastRarityCap, growing], "rarity", skipLp)).toEqual(["ultraTigurius"]);
+    });
+
+    it.each([
+      ["LP", false],
+      ["greedy", true],
+    ])('(%s) in "maxLevel" mode, a unit past its rarity cap still earns XP so the higher-power unit is picked', (_name, skipLp) => {
+      expect(solve([pastRarityCap, growing], "maxLevel", skipLp)).toEqual(["ultraEliminatorSgt"]);
+    });
+
+    it.each([
+      ["LP", false],
+      ["greedy", true],
+    ])('(%s) in "maxLevel" mode, a unit at the maximum level is still avoided', (_name, skipLp) => {
+      expect(solve([atMaxLevel, growing], "maxLevel", skipLp)).toEqual(["ultraTigurius"]);
+    });
   });
 
   describe("partial results", () => {
