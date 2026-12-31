@@ -31,6 +31,8 @@ export type RawUnit = {
   rank?: number;
   progressionIndex?: number;
   xpLevel?: number;
+  // Total XP earned (cumulative across levels, not just the current one) - see characters/xp-levels.ts.
+  xp?: number;
   power?: number;
   // Damage profiles this specific player's equipped relics add on top of the character's own (see
   // equippedRelicDamageProfiles) - stamped at fetch time, like power.

@@ -24,6 +24,9 @@ import { RewardPriorityPicker } from "./components/RewardPriorityPicker";
 import { RequiredCharacterPool } from "./components/RequiredCharacterPool";
 import { ResourceTokens } from "./components/ResourceTokens";
 import { BuildTimestamp } from "./components/BuildTimestamp";
+import { XpCapModeToggle } from "./components/XpCapModeToggle";
+import { loadXpCapMode, storeXpCapMode } from "./board/xp-cap-prefs";
+import type { XpCapMode } from "./board/xp-gain";
 import { CrusadePointsRateIndicator } from "./components/CrusadePointsRateIndicator";
 import { fetchExpansionPointsHistory } from "./api/fetch-expansion-points-history";
 import { computeExpansionHourlyRate, sumExpansionPoints, type ExpansionPointsSample } from "./crusade/expansion-points-history";
@@ -273,6 +276,12 @@ export function App() {
     userId: string;
     clientSecret: string;
   } | null>(null);
+  // Sticky (localStorage) - see xp-cap-prefs.ts. Part of the solver's inputs, so changing it re-solves.
+  const [xpCapMode, setXpCapModeState] = useState<XpCapMode>(loadXpCapMode);
+  function setXpCapMode(mode: XpCapMode) {
+    setXpCapModeState(mode);
+    storeXpCapMode(mode);
+  }
   const [priorityOrder, setPriorityOrder] = useState<[PriorityKey, PriorityKey, PriorityKey, PriorityKey]>([
     "rarity",
     "crusadeBomb",
@@ -393,6 +402,7 @@ export function App() {
       priorityOrder,
       favoritedCharacterIds: [...favoritedCharacterIds],
       antiFavoritedCharacterIds: [...antiFavoritedCharacterIds],
+      xpCapMode,
     };
 
     // Tracks whether the optimal attempt has already had the final say (a real result, a worker
@@ -511,7 +521,7 @@ export function App() {
       greedyWorker.terminate();
       optimalWorker.terminate();
     };
-  }, [board, heroes, priorityOrder, favoritedCharacterIds, antiFavoritedCharacterIds]);
+  }, [board, heroes, priorityOrder, favoritedCharacterIds, antiFavoritedCharacterIds, xpCapMode]);
 
   function chooseSolution(choice: SolutionChoice) {
     if (!solverAlternatives) return;
@@ -1470,6 +1480,7 @@ export function App() {
                   {board.length > 0 && (
                     <>
                       <RewardPriorityPicker value={priorityOrder} onChange={setPriorityOrder} />
+                      <XpCapModeToggle value={xpCapMode} onChange={setXpCapMode} />
                       {solverError && (
                         <p className="mt-2 text-red-600 dark:text-red-400">
                           Couldn't compute a suggested assignment: {solverError}

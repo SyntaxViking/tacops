@@ -8,12 +8,18 @@ import { getCharacterProfile } from "./character-profile";
 import { damageProfileIconUrl } from "./damage-profile-icon";
 import { traitIconUrl } from "./trait-icon";
 import { characterFactionIconUrl } from "./character-labels";
+import { getXpProgress, type XpProgress } from "./xp-levels";
 import type { RawUnit } from "../api/types";
 
 export interface CharacterRow {
   id: string;
   name: string;
   power?: number;
+  // XP level and total XP as the game reports them; xpProgress is how far through the current
+  // level that is (null when the level isn't in the XP table). Absent when the data has no XP.
+  xpLevel?: number;
+  xp?: number;
+  xpProgress?: XpProgress | null;
   portraitUrl: string;
   faction: string;
   factionIconUrl?: string;
@@ -58,6 +64,9 @@ export function getCharacterRow(hero: RawUnit): CharacterRow {
     id: hero.id,
     name: profile.name,
     power: hero.power,
+    xpLevel: hero.xpLevel,
+    xp: hero.xp,
+    xpProgress: hero.xpLevel !== undefined && hero.xp !== undefined ? getXpProgress(hero.xpLevel, hero.xp) : undefined,
     portraitUrl: characterPortraitUrl(hero.id),
     faction: profile.faction,
     factionIconUrl: characterFactionIconUrl(profile.faction),
