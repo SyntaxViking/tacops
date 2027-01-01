@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { BoardImage } from "./BoardImage";
 import { characterPortraitUrl, hasCharacterPortrait } from "../characters/character-portraits";
-import { fetchSpawnPointManifest, resolveSpawnPositionsForTeam, type SpawnPointManifest } from "../pvp/board-layout";
+import { fetchSpawnPointManifest, resolveNumberedSpawnPoints, type SpawnPointManifest } from "../pvp/board-layout";
 
 // Both players place from the same spawn-point group - teamWithPlayerIndex 1 ("player 2's" side)
 // - regardless of which of the site's two players' lineup is actually selected; player 1's own
@@ -52,28 +52,45 @@ export function GuildWarSiteBoardMap({ boardId, spawnPointsSet, selection }: Gui
     }
   }, []);
 
-  const positions =
-    manifest && naturalSize && selection && spawnPointsSet !== null
-      ? resolveSpawnPositionsForTeam(manifest, boardId, spawnPointsSet, PLACEMENT_TEAM_INDEX, selection.characterIds)
-      : [];
+  // Every spawn point is numbered 1-5 (the placement slot), whether or not a lineup is selected - on
+  // defense an empty slot's number matters as much as an occupied one. The selected lineup's
+  // character i sits on spawn point i + 1 (same pairing the placement has always used).
+  const spawnPoints = manifest && naturalSize && spawnPointsSet !== null ? resolveNumberedSpawnPoints(manifest, boardId, spawnPointsSet, PLACEMENT_TEAM_INDEX) : [];
 
   return (
     <div className="relative inline-block max-w-full">
       <BoardImage boardId={boardId} imgRef={handleImgRef} className="block max-w-full rounded" onLoadSize={setNaturalSize} />
       {naturalSize &&
-        positions
-          .filter((position) => hasCharacterPortrait(position.characterId))
-          .map((position, i) => (
-            <img
-              key={`${position.characterId}-${i}`}
-              src={characterPortraitUrl(position.characterId)}
-              title={position.characterId}
-              className={`absolute h-6 w-6 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/80 object-cover shadow ${
-                selection?.defeatedByCharacterId.get(position.characterId) ? "opacity-40 grayscale" : ""
-              }`}
-              style={{ left: `${(position.x / naturalSize.width) * 100}%`, top: `${(position.y / naturalSize.height) * 100}%` }}
-            />
-          ))}
+        spawnPoints.map((point) => {
+          const characterId = selection?.characterIds[point.position - 1];
+          const showPortrait = characterId !== undefined && hasCharacterPortrait(characterId);
+          return (
+            <div
+              key={point.position}
+              title={characterId ? `${point.position}: ${characterId}` : `Position ${point.position}`}
+              className="absolute h-6 w-6 -translate-x-1/2 -translate-y-1/2"
+              style={{ left: `${(point.x / naturalSize.width) * 100}%`, top: `${(point.y / naturalSize.height) * 100}%` }}
+            >
+              {showPortrait ? (
+                <img
+                  src={characterPortraitUrl(characterId)}
+                  className={`h-full w-full rounded-full border border-white/80 object-cover shadow ${
+                    selection?.defeatedByCharacterId.get(characterId) ? "opacity-40 grayscale" : ""
+                  }`}
+                />
+              ) : (
+                <div className="h-full w-full rounded-full border border-white/80 bg-black/50 shadow" />
+              )}
+              <span
+                className={`absolute flex items-center justify-center rounded-full bg-black/85 font-bold leading-none text-white ring-1 ring-white/80 ${
+                  showPortrait ? "-left-1 -top-1 h-3.5 w-3.5 text-[9px]" : "inset-0 text-xs"
+                }`}
+              >
+                {point.position}
+              </span>
+            </div>
+          );
+        })}
       {error && <p className="text-xs text-red-500 dark:text-red-400">{error}</p>}
     </div>
   );

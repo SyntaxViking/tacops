@@ -5,6 +5,7 @@ import { getUserPreferences, setUserPreferenceColumn } from "./user-preferences"
 import { getCrusadeCache } from "./crusade-cache";
 import { getLeaderboardCache } from "./leaderboard-cache";
 import { getAllPlanetHistory, getPlanetHistory } from "./planet-history";
+import { getExpansionPointsHistory } from "./expansion-points-history";
 import { runPollerTick } from "./poller";
 import { isClientVersionAcceptable, STALE_CLIENT_MESSAGE } from "./client-version";
 import { isInRolloverWindow, msUntilRolloverWindowEnds } from "../src/rollover-window";
@@ -174,6 +175,17 @@ export default {
 
     // Bulk variant of the route above (same open/no-auth pattern) - the Monitor tab's one-shot
     // fetch of every planet's current-era history, instead of one request per planet.
+    // Open/no-auth, same pattern - the map-wide Expansion points history behind the Points/hour
+    // indicator. Tolerates migration 0012 not being applied yet (returns no samples).
+    if (url.pathname === "/api/expansion-points-history" && request.method === "GET") {
+      try {
+        return Response.json({ samples: await getExpansionPointsHistory(env.DB) });
+      } catch (error) {
+        console.error("[expansion-points-history] read failed", error);
+        return Response.json({ samples: [] });
+      }
+    }
+
     if (url.pathname === "/api/planet-history-all" && request.method === "GET") {
       return Response.json({ samples: Object.fromEntries(await getAllPlanetHistory(env.DB)) });
     }

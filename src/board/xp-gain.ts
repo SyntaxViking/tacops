@@ -16,16 +16,28 @@ const XP_RARITY_FACTOR: Record<Rarity, number> = {
 };
 const XP_POWER_EXPONENT = 0.37;
 
-export function isXpCapped(rarity: Rarity, xpLevel: number): boolean {
+// The highest XP level a character can reach, whatever their rarity.
+export const MAX_XP_LEVEL = 65;
+
+// What counts as "XP-capped" when choosing who to send on an operation:
+//   "rarity"   - the character's XP level has reached their rarity's own cap (RarityMapper.xpLevelCap).
+//                This used to be when a unit stopped earning XP.
+//   "maxLevel" - only at MAX_XP_LEVEL. Snowprint changed it so units past their rarity's cap still
+//                earn XP until they reach the game's maximum level.
+export type XpCapMode = "rarity" | "maxLevel";
+
+export function isXpCapped(rarity: Rarity, xpLevel: number, mode: XpCapMode = "rarity"): boolean {
+  if (mode === "maxLevel") return xpLevel >= MAX_XP_LEVEL;
   return xpLevel >= RarityMapper.xpLevelCap[rarity];
 }
 
 // Estimated XP a character earns from running one operation of the given rarity. XP-capped
-// characters earn nothing; so does a character whose power is unknown, since there's nothing to
-// estimate from. Only ever used to compare assignments, so the absolute scale doesn't matter -
-// but it is intentionally NOT rounded: the XP pass is the last one and is never locked in.
-export function estimateXpGain(operationRarity: Rarity, unitRarity: Rarity, xpLevel: number, power: number | null): number {
-  if (isXpCapped(unitRarity, xpLevel)) return 0;
+// characters (see isXpCapped, decided by the caller) earn nothing; so does a character whose power
+// is unknown, since there's nothing to estimate from. Only ever used to compare assignments, so the
+// absolute scale doesn't matter - but it is intentionally NOT rounded: the XP pass is the last one
+// and is never locked in.
+export function estimateXpGain(operationRarity: Rarity, capped: boolean, power: number | null): number {
+  if (capped) return 0;
   if (power === null || power <= 0) return 0;
   return XP_RARITY_FACTOR[operationRarity] * power ** XP_POWER_EXPONENT;
 }

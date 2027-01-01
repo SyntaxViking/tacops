@@ -36,6 +36,7 @@ import { getPlanetData, getSectorMapData } from "../src/assets/seasons";
 import { bootstrapSession, environmentConfig, fetchCrusadeDataWithSession, type Session } from "./loki-client";
 import { buildLeaderboardCacheUpsertStatement, fetchSharedPlanetLeaderboard } from "./leaderboard-cache";
 import { buildBucketUpsertStatements } from "./planet-history";
+import { buildExpansionPointsUpsertStatement } from "./expansion-points-history";
 import { eligibleStrugglePlanetIds } from "./struggle-eligibility";
 import { isInRolloverWindow } from "../src/rollover-window";
 import { findActivePhase, mapCrusadeResponseData } from "../src/crusade/crusade-data-mapping";
@@ -230,6 +231,16 @@ async function runRebuildStep(
   const historyPlanetIds = relevantPlanetIds(active.phase, active.activeZone);
   const historyPlanets = historyPlanetIds.map((planetId) => planetsById.get(planetId)).filter((p): p is CrusadePlanet => p !== undefined);
   const historyStatements = await buildBucketUpsertStatements(db, historyPlanets, nowMs);
+  // Expansion has no per-planet capture thresholds, so the per-planet history above records nothing
+  // for it - this map-wide points total is what the Points/hour indicator uses instead. Non-fatal:
+  // a failure here (e.g. migration 0012 not applied yet) must never cost the snapshot write below.
+  if (active.phase === "CRUSADE") {
+    try {
+      historyStatements.push(await buildExpansionPointsUpsertStatement(db, mapped.planets, nowMs));
+    } catch (error) {
+      console.error("[poller] expansion points history skipped", error);
+    }
+  }
 
   let eligiblePlanetIds: string[] = [];
   if (active.phase === "CRUSADE") {

@@ -2,7 +2,7 @@ import solver, { type Model as LpModel, type SolveResult } from "javascript-lp-s
 import { BoardFilter, type RankedUnit } from "./board-filter";
 import { characterSatisfiesObjective } from "./objective-eligibility";
 import { rewardAmount, type PriorityKey } from "./reward-amount";
-import { estimateXpGain, isXpCapped } from "./xp-gain";
+import { estimateXpGain, isXpCapped, type XpCapMode } from "./xp-gain";
 import { requiredAlliance } from "./board-alliance";
 import { entryRarity, entryIsUnavailable } from "./board-view-model";
 import { intToRank } from "../rank/rank.mapper";
@@ -15,6 +15,9 @@ import type { BonusObjective, ExpeditionBoardEntry, RawUnit } from "../api/types
 export interface RosterCharacter extends RankedUnit {
   id: string;
   xpLevel: number;
+  // Whether this character earns no XP from an operation - decided once, up front, from the
+  // player's cap-mode choice (see XpCapMode) so the model and the greedy fill agree.
+  xpCapped: boolean;
   power: number | null;
   profile: CharacterProfile;
   isFavorited: boolean;
@@ -49,19 +52,25 @@ function buildRoster(
   excludedIds: Set<string>,
   favoritedCharacterIds: ReadonlySet<string>,
   antiFavoritedCharacterIds: ReadonlySet<string>,
+  xpCapMode: XpCapMode,
 ): RosterCharacter[] {
   return heroes
     .filter((hero) => !excludedIds.has(hero.id) && isCharacterId(hero.id))
-    .map((hero) => ({
-      id: hero.id,
-      rank: intToRank(hero.rank),
-      rarity: ProgressionIndexMapper.toRarity(hero.progressionIndex),
-      xpLevel: hero.xpLevel ?? 0,
-      power: hero.power ?? null,
-      profile: getCharacterProfile(hero.id, hero.extraDamageProfiles),
-      isFavorited: favoritedCharacterIds.has(hero.id),
-      isAntiFavorited: antiFavoritedCharacterIds.has(hero.id),
-    }));
+    .map((hero) => {
+      const rarity = ProgressionIndexMapper.toRarity(hero.progressionIndex);
+      const xpLevel = hero.xpLevel ?? 0;
+      return {
+        id: hero.id,
+        rank: intToRank(hero.rank),
+        rarity,
+        xpLevel,
+        xpCapped: isXpCapped(rarity, xpLevel, xpCapMode),
+        power: hero.power ?? null,
+        profile: getCharacterProfile(hero.id, hero.extraDamageProfiles),
+        isFavorited: favoritedCharacterIds.has(hero.id),
+        isAntiFavorited: antiFavoritedCharacterIds.has(hero.id),
+      };
+    });
 }
 
 function isEligibleForBoard(unit: RosterCharacter, boardRarity: Rarity, allianceRequirement: string | undefined): boolean {
@@ -233,9 +242,9 @@ function buildModel(
       binaries[assignVar] = 1;
       addCoef(assignVar, slotConstraint, 1);
       addCoef(assignVar, `excl::${unit.id}`, 1);
-      addCoef(assignVar, "cappedCount", isXpCapped(unit.rarity, unit.xpLevel) ? 1 : 0);
+      addCoef(assignVar, "cappedCount", unit.xpCapped ? 1 : 0);
       addCoef(assignVar, "antiFavoriteCount", unit.isAntiFavorited ? 1 : 0);
-      addCoef(assignVar, "xpGain", estimateXpGain(rarity, unit.rarity, unit.xpLevel, unit.power));
+      addCoef(assignVar, "xpGain", estimateXpGain(rarity, unit.xpCapped, unit.power));
       addCoef(assignVar, "favoriteScore", unit.isFavorited ? 1 : 0);
       assignRefs.push({ varName: assignVar, characterId: unit.id, boardId });
       usedCharacterIds.add(unit.id);
@@ -422,8 +431,8 @@ export function findMinimalRequiredSubset(assignedIds: string[], groupRequiremen
 // unknown - an uncomputed power shouldn't look weaker than a genuinely low-power character).
 // Negative return means `a` is preferred over `b`, matching Array.prototype.sort's contract.
 function fillComparator(a: RosterCharacter, b: RosterCharacter): number {
-  const aCapped = isXpCapped(a.rarity, a.xpLevel) ? 1 : 0;
-  const bCapped = isXpCapped(b.rarity, b.xpLevel) ? 1 : 0;
+  const aCapped = a.xpCapped ? 1 : 0;
+  const bCapped = b.xpCapped ? 1 : 0;
   if (aCapped !== bCapped) return aCapped - bCapped;
   const aAnti = a.isAntiFavorited ? 1 : 0;
   const bAnti = b.isAntiFavorited ? 1 : 0;
@@ -681,13 +690,16 @@ export function solveBoardAssignment(
   // passes to run. The worker forwards these to the page so a solve that later hangs inside
   // solver.Solve() - which can't be interrupted - still leaves a usable partial result behind.
   onCheckpoint?: (assignment: BoardAssignmentResult, unfinishedPasses: string[]) => void,
+  // Which characters count as XP-capped (and so are avoided) - see XpCapMode. Defaults to the
+  // original per-rarity cap.
+  xpCapMode: XpCapMode = "rarity",
 ): SolveBoardAssignmentResult {
   const openBoards = board.filter((entry) => !entryIsUnavailable(entry));
   if (openBoards.length === 0) {
     return { assignment: new Map(), status: "ok" };
   }
 
-  const roster = buildRoster(heroes, committedCharacterIds(board), favoritedCharacterIds, antiFavoritedCharacterIds);
+  const roster = buildRoster(heroes, committedCharacterIds(board), favoritedCharacterIds, antiFavoritedCharacterIds, xpCapMode);
 
   if (skipLp) {
     const assignment = solveGreedyFallback(openBoards, roster);

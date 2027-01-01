@@ -5,6 +5,7 @@ import { StarIconButton } from "./StarIconButton";
 import { ThumbsDownIconButton } from "./ThumbsDownIconButton";
 import { CharacterSortModeToggle } from "./CharacterSortModeToggle";
 import { getSafeCharacterRow, sortCharacterRows, type CharacterRow, type CharacterSortMode } from "../characters/character-view-model";
+import { formatXpProgress } from "../characters/xp-levels";
 import type { RawUnit } from "../api/types";
 
 const cellClass = "border-b border-black/10 px-3 py-2 align-top dark:border-white/15";
@@ -49,6 +50,8 @@ export function CharactersTable({
             <th className={cellClass}>Rarity</th>
             <th className={cellClass}>Stars</th>
             <th className={cellClass}>Rank</th>
+            <th className={cellClass}>XP Level</th>
+            <th className={cellClass}>XP</th>
             <th className={cellClass}>Damage Profile</th>
             <th className={cellClass}>Traits</th>
           </tr>
@@ -82,6 +85,17 @@ export function CharactersTable({
               </td>
               <td className={cellClass}>
                 <Icon src={row.rankIconUrl} />
+              </td>
+              <td className={cellClass}>{row.xpLevel ?? "?"}</td>
+              <td className={cellClass}>
+                {row.xp === undefined ? (
+                  "?"
+                ) : (
+                  <>
+                    <div>{row.xp.toLocaleString()}</div>
+                    <div className="text-xs text-neutral-500 dark:text-neutral-400">{formatXpProgress(row.xpProgress)}</div>
+                  </>
+                )}
               </td>
               <td className={cellClass}>
                 <IconRow>

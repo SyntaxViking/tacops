@@ -116,6 +116,34 @@ export function resolveSpawnPositionsForTeam(
   }));
 }
 
+// A fielded lineup is at most 5 units, so only the first 5 spawn points are ever labelled - a board's
+// group can list more points than that (see resolveSpawnPositionsForTeam's comment).
+export const MAX_LABELLED_SPAWN_POSITIONS = 5;
+
+export interface NumberedSpawnPoint {
+  // 1-based placement slot: 1 is the first spawn point (lowest `index`), matching lineup[0].
+  position: number;
+  x: number;
+  y: number;
+}
+
+// Every labelled spawn point for one team's group, whether or not a lineup is selected - the
+// position numbers matter most when placing a defense, where a point can be empty.
+export function resolveNumberedSpawnPoints(
+  manifest: SpawnPointManifest,
+  boardId: string,
+  spawnPointsSet: number,
+  teamWithPlayerIndex: number,
+): NumberedSpawnPoint[] {
+  const set = manifest[boardId]?.find((s) => s.spawnPointsSetIndex === spawnPointsSet);
+  const group = set?.groups.find((g) => g.teamWithPlayerIndex === teamWithPlayerIndex);
+  if (!group) return [];
+  return [...group.spawnPoints]
+    .sort((a, b) => a.index - b.index)
+    .slice(0, MAX_LABELLED_SPAWN_POSITIONS)
+    .map((point, i) => ({ position: i + 1, x: point.x, y: point.y }));
+}
+
 export function resolveCharacterSpawnPositions(
   manifest: SpawnPointManifest,
   boardId: string,

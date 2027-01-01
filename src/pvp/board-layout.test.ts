@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { resolveCharacterSpawnPositions, resolveSpawnPositionsForTeam, type SpawnPointManifest } from "./board-layout";
+import { resolveCharacterSpawnPositions, resolveNumberedSpawnPoints, resolveSpawnPositionsForTeam, type SpawnPointManifest } from "./board-layout";
 
 // A real slice of board-assets/spawn-points.json (board C1_02, spawnPointsSetIndex 3) - team 0 is
 // the player's own deploy side, team 1 is the opponent's.
@@ -71,5 +71,63 @@ describe("resolveSpawnPositionsForTeam", () => {
 
   it("returns an empty array for a team index the board has no group for", () => {
     expect(resolveSpawnPositionsForTeam(manifest, "C1_02", 3, 2, lineup)).toEqual([]);
+  });
+});
+
+describe("resolveNumberedSpawnPoints", () => {
+  it("numbers a team's spawn points 1..n in index order, regardless of how they're listed", () => {
+    const shuffled: SpawnPointManifest = {
+      B: [
+        {
+          spawnPointsSetIndex: 0,
+          groups: [
+            {
+              teamWithPlayerIndex: 1,
+              machineOfWarPosition: 0,
+              spawnPoints: [
+                { index: 2, x: 30, y: 3, column: 0, row: 0, spawnPointType: 0, tag: "", direction: 0, room: -1 },
+                { index: 0, x: 10, y: 1, column: 0, row: 0, spawnPointType: 0, tag: "", direction: 0, room: -1 },
+                { index: 1, x: 20, y: 2, column: 0, row: 0, spawnPointType: 0, tag: "", direction: 0, room: -1 },
+              ],
+            },
+          ],
+        },
+      ],
+    };
+    expect(resolveNumberedSpawnPoints(shuffled, "B", 0, 1)).toEqual([
+      { position: 1, x: 10, y: 1 },
+      { position: 2, x: 20, y: 2 },
+      { position: 3, x: 30, y: 3 },
+    ]);
+  });
+
+  it("labels at most 5 points even when the group lists more", () => {
+    const many: SpawnPointManifest = {
+      B: [
+        {
+          spawnPointsSetIndex: 0,
+          groups: [
+            {
+              teamWithPlayerIndex: 1,
+              machineOfWarPosition: 0,
+              spawnPoints: Array.from({ length: 8 }, (_, i) => ({ index: i, x: i, y: i, column: 0, row: 0, spawnPointType: 0, tag: "", direction: 0, room: -1 })),
+            },
+          ],
+        },
+      ],
+    };
+    expect(resolveNumberedSpawnPoints(many, "B", 0, 1).map((p) => p.position)).toEqual([1, 2, 3, 4, 5]);
+  });
+
+  it("matches the lineup placement: position n is where lineup[n-1] is placed", () => {
+    const numbered = resolveNumberedSpawnPoints(manifest, "C1_02", 3, 1);
+    const placed = resolveSpawnPositionsForTeam(manifest, "C1_02", 3, 1, lineup);
+    placed.forEach((p, i) => expect(numbered[i]).toMatchObject({ position: i + 1, x: p.x, y: p.y }));
+  });
+
+  it("is empty for an unknown board, spawn set or team", () => {
+    expect(resolveNumberedSpawnPoints(manifest, "NOPE", 3, 1)).toEqual([]);
+    expect(resolveNumberedSpawnPoints(manifest, "C1_02", 99, 1)).toEqual([]);
+    expect(resolveNumberedSpawnPoints(manifest, "C1_02", 3, 7)).toEqual([]);
   });
 });

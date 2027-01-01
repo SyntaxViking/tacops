@@ -1,6 +1,7 @@
 import { solveBoardAssignment, type BoardSolution } from "./board-solver";
 import type { ExpeditionBoardEntry, RawUnit } from "../api/types";
 import type { PriorityKey } from "./reward-amount";
+import type { XpCapMode } from "./xp-gain";
 
 export interface SolveRequest {
   requestId: number;
@@ -9,6 +10,7 @@ export interface SolveRequest {
   priorityOrder: [PriorityKey, PriorityKey, PriorityKey, PriorityKey];
   favoritedCharacterIds: string[];
   antiFavoritedCharacterIds: string[];
+  xpCapMode: XpCapMode;
   // Selects the greedy solver instead of the LP - App.tsx runs one worker of each kind for every
   // solve. The greedy one can't hang the way the LP can.
   forceGreedy?: boolean;
@@ -48,7 +50,7 @@ export type SolveResponse =
     };
 
 self.onmessage = (event: MessageEvent<SolveRequest>) => {
-  const { requestId, board, heroes, priorityOrder, favoritedCharacterIds, antiFavoritedCharacterIds, forceGreedy } = event.data;
+  const { requestId, board, heroes, priorityOrder, favoritedCharacterIds, antiFavoritedCharacterIds, xpCapMode, forceGreedy } = event.data;
   try {
     const { assignment, status, message, unfinishedPasses } = solveBoardAssignment(
       board,
@@ -66,6 +68,7 @@ self.onmessage = (event: MessageEvent<SolveRequest>) => {
         };
         self.postMessage(checkpoint);
       },
+      xpCapMode,
     );
     const response: SolveResponse = {
       requestId,
